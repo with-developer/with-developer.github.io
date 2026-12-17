@@ -339,11 +339,19 @@ a.card:hover {
   gap: 12px;
 }
 
-.card-icon {
-  width: 52px;
-  height: 52px;
+.card-head > picture {
+  display: block;
   flex: none;
-  border-radius: 12px;
+}
+
+.card-icon {
+  display: block;
+  /* The app icon art has a transparent margin (100 of 1024 px), so draw it
+     larger and pull the margin back in to match the 52 px glyph tiles. */
+  width: 64px;
+  height: 64px;
+  margin: -6px;
+  flex: none;
 }
 
 .card-glyph {
