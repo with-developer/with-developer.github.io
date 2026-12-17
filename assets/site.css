@@ -743,6 +743,8 @@ pre {
   background: var(--bg-sunk);
   border: 1px solid var(--line);
   overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-size: 0.9rem;
 }
 
