@@ -17,6 +17,8 @@
   --hero-bg: #1b1e25;
   --hero-text: #f4f5f7;
   --hero-text-2: #b6bbc6;
+  --logo-tile: #1b1e25;
+  --logo-ink: #f4f5f7;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(16 18 24 / 6%), 0 8px 24px rgb(16 18 24 / 8%);
   --max: 1040px;
@@ -37,6 +39,8 @@
     --accent: #3ddc68;
     --accent-strong: #5be381;
     --hero-bg: #0b0c0f;
+    --logo-tile: #eef0f3;
+    --logo-ink: #111317;
     --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 35%);
   }
 }
@@ -189,36 +193,22 @@ kbd {
 }
 
 .brand-mark {
-  display: inline-flex;
-  gap: 2px;
-  align-items: flex-end;
-  height: 16px;
-}
-
-.brand-mark i {
   display: block;
-  width: 4px;
-  border-radius: 1px;
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
-.brand-mark i:nth-child(1) {
-  height: 7px;
-  background: var(--meter-green);
+.brand-mark rect {
+  fill: var(--logo-tile);
 }
 
-.brand-mark i:nth-child(2) {
-  height: 11px;
-  background: var(--meter-green);
-}
-
-.brand-mark i:nth-child(3) {
-  height: 14px;
-  background: var(--meter-yellow);
-}
-
-.brand-mark i:nth-child(4) {
-  height: 16px;
-  background: var(--meter-red);
+.brand-mark polyline {
+  fill: none;
+  stroke: var(--logo-ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .site-nav {
@@ -280,18 +270,13 @@ main {
   letter-spacing: 0.02em;
 }
 
-/* Meter line, echoing the app icon */
+/* Short accent line above a page title */
 
-.meter-line {
+.accent-line {
+  width: 48px;
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--meter-green) 0 62%,
-    var(--meter-yellow) 62% 80%,
-    var(--meter-red) 80% 100%
-  );
-  max-width: 120px;
+  background: var(--accent);
   margin: 0 0 20px;
 }
 
@@ -869,7 +854,7 @@ pre {
   text-align: center;
 }
 
-.notfound .meter-line {
+.notfound .accent-line {
   margin: 0 auto 24px;
 }
 
