@@ -342,6 +342,8 @@ a.card:hover {
 .card-head > picture {
   display: block;
   flex: none;
+  width: 52px;
+  height: 52px;
 }
 
 .card-icon {
@@ -351,6 +353,7 @@ a.card:hover {
   width: 64px;
   height: 64px;
   margin: -6px;
+  max-width: none;
   flex: none;
 }
 
