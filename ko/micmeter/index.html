@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicMeter — 맥 메뉴 막대에 마이크 음량을 보여 주는 앱</title>
+<meta name="description" content="MicMeter는 macOS 메뉴 막대(상단바)에 마이크 입력 음량을 실시간 게이지로 보여 주고, 전역 단축키로 마이크를 끄고 켜는 앱이에요. 데이터를 수집하지 않아요. macOS 14 이상.">
+<link rel="canonical" href="https://with-developer.github.io/ko/micmeter/">
+<link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/">
+<link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/">
+<link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="With Developer">
+<meta property="og:title" content="MicMeter — 맥 메뉴 막대에 마이크 음량을 보여 주는 앱">
+<meta property="og:description" content="MicMeter는 macOS 메뉴 막대(상단바)에 마이크 입력 음량을 실시간 게이지로 보여 주고, 전역 단축키로 마이크를 끄고 켜는 앱이에요. 데이터를 수집하지 않아요. macOS 14 이상.">
+<meta property="og:url" content="https://with-developer.github.io/ko/micmeter/">
+<meta property="og:image" content="https://with-developer.github.io/assets/img/og-micmeter.png">
+<meta property="og:image:alt" content="MicMeter 앱 아이콘과 게이지, 메뉴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MicMeter — 맥 메뉴 막대에 마이크 음량을 보여 주는 앱">
+<meta name="twitter:description" content="MicMeter는 macOS 메뉴 막대(상단바)에 마이크 입력 음량을 실시간 게이지로 보여 주고, 전역 단축키로 마이크를 끄고 켜는 앱이에요. 데이터를 수집하지 않아요. macOS 14 이상.">
+<meta name="twitter:image" content="https://with-developer.github.io/assets/img/og-micmeter.png">
+<meta name="twitter:image:alt" content="MicMeter 앱 아이콘과 게이지, 메뉴">
+<!-- 가격: 아직 출시 전이다. 출시 뒤 아래 SoftwareApplication에 다음을 더한다.
+     "offers": {"@type": "Offer", "price": "1100", "priceCurrency": "KRW"},
+     "downloadUrl": "https://apps.apple.com/kr/app/idXXXXXXXXXX"
+     App Store에 평가가 쌓이면 "aggregateRating"(ratingValue, ratingCount)과 "review"도 더한다.
+     값은 App Store 페이지에 보이는 평가와 리뷰만 쓴다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://with-developer.github.io/micmeter/#app",
+      "name": "MicMeter",
+      "url": "https://with-developer.github.io/ko/micmeter/",
+      "description": "macOS 메뉴 막대에 마이크 입력 음량을 실시간 게이지로 보여 주고, 전역 단축키로 마이크를 끄고 켜는 앱.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14.0 이상",
+      "softwareRequirements": "macOS 14.0 이상, 마이크 권한",
+      "image": "https://with-developer.github.io/assets/img/app-icon-512.png",
+      "screenshot": [
+        "https://with-developer.github.io/assets/img/micmeter-menu-ko.png",
+        "https://with-developer.github.io/assets/img/micmeter-settings-ko.png"
+      ],
+      "featureList": [
+        "메뉴 막대의 실시간 입력 음량 게이지(-60~0 dBFS, 최고점 표시)",
+        "시스템 기본 입력 장치를 따르거나 메뉴에서 고른 장치를 표시",
+        "통화 모드를 피하려고 블루투스 이어폰은 요청할 때만 엶",
+        "전역 단축키로 마이크 끄고 켜기(기본 ⌥⌘M)",
+        "종료할 때 MicMeter가 끈 마이크를 다시 켬",
+        "로그인 시 자동으로 열기",
+        "네트워크 접근과 데이터 수집 없음",
+        "16개 언어"
+      ],
+      "inLanguage": [
+        "en",
+        "ko",
+        "ja",
+        "zh-Hans",
+        "zh-Hant",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt-BR",
+        "ru",
+        "nl",
+        "pl",
+        "tr",
+        "vi",
+        "id"
+      ],
+      "author": {
+        "@id": "https://with-developer.github.io/#org"
+      },
+      "publisher": {
+        "@id": "https://with-developer.github.io/#org"
+      },
+      "license": "https://opensource.org/licenses/MIT",
+      "sameAs": [
+        "https://github.com/with-developer/MicMeter"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://with-developer.github.io/#org",
+      "name": "With Developer",
+      "url": "https://with-developer.github.io/",
+      "logo": "https://with-developer.github.io/assets/img/app-icon-512.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://with-developer.github.io/ko/micmeter/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "MicMeter가 소리를 녹음하거나 어딘가로 보내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 들어오는 신호에서 가장 큰 음량만 메모리에서 재서 게이지를 그려요. 소리를 녹음하거나 저장하거나 보내지 않고, 앱에 네트워크 코드가 아예 없어요. 개인정보 처리방침을 참고하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 마이크 권한을 요청하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS에서는 음량만 재더라도 마이크 신호를 읽으려면 권한이 필요해요. 허용하지 않았다면 MicMeter 메뉴에서 ‘마이크 권한 허용하기…’를 누르면 시스템 설정이 열려요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AirPods 음량이 안 보여요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "블루투스 마이크를 열면 AirPods 같은 이어폰이 음질이 낮은 통화 모드로 바뀌어 음악 소리가 나빠질 수 있어요. 그래서 블루투스 이어폰이 기본 입력이면 열지 않고 사선이 그어진 마이크 아이콘을 보여 줘요. 그래도 음량을 보려면 MicMeter 메뉴에서 이어폰을 직접 고르거나, 설정에서 ‘블루투스 이어폰일 때도 음량 보기’를 켜세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "단축키는 어느 마이크를 끄나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본으로는 음량을 보여 주는 장치를 꺼요. 설정의 마이크 음소거 › 음소거할 장치에서 다른 장치를 고를 수 있어요. MicMeter는 macOS에서 그 장치 자체의 입력 음소거를 켜기 때문에, 다시 켤 때까지 그 장치를 쓰는 앱에는 소리가 들어가지 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘이 장치는 음소거를 지원하지 않음’이라고 나와요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일부 입력 장치는 macOS에 음소거 기능을 제공하지 않아요. 이런 장치도 음량은 볼 수 있지만 끌 수는 없어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "단축키가 안 먹혀요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "다른 앱이 같은 단축키를 이미 쓰고 있을 수 있어요. 그러면 MicMeter 메뉴에 다른 앱이 쓰는 단축키라 등록하지 못했다고 나와요. 설정의 ‘마이크 끄고 켜기 단축키’에서 다른 단축키를 고르세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인텔 맥에서도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. macOS 14 Sonoma 이상이면 Apple 실리콘 맥과 인텔 맥 모두에서 돌아가요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MicMeter는 오픈 소스인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 소스 코드는 MIT 라이선스로 GitHub에 공개되어 있어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/ko/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>With Developer</a>
+<nav class="site-nav" aria-label="사이트">
+<a href="/ko/micmeter/" aria-current="page" class="hide-sm">MicMeter</a>
+<a href="/ko/micmeter/support/">지원</a>
+<a href="/ko/micmeter/privacy/" class="hide-sm">개인정보</a>
+<a class="lang" href="/micmeter/" hreflang="en" lang="en">English</a>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<section class="product-hero">
+<div class="wrap">
+<div>
+<picture><source srcset="/assets/img/app-icon-512.webp" type="image/webp"><img class="app-icon" src="/assets/img/app-icon-512.png" width="104" height="104" alt="MicMeter 앱 아이콘"></picture>
+<h1>MicMeter</h1>
+<p class="tagline">마이크 음량을 메뉴 막대에서 바로 확인하세요.</p>
+<p class="lede">MicMeter는 맥의 메뉴 막대(상단바)에 작은 음량 게이지를 띄워요. 원하는 마이크가 내 목소리를 듣고 있는지 한눈에 알 수 있고, 어느 앱에서든 단축키 하나로 마이크를 끌 수 있어요.</p>
+<div class="actions">
+<!-- APP STORE: 출시 뒤 아래 span을 다음 링크로 바꾼다
+     <a class="btn btn-store" href="https://apps.apple.com/kr/app/idXXXXXXXXXX">Mac App Store에서 받기</a> -->
+<span class="btn btn-store" aria-disabled="true"><span><small>출시 예정</small>Mac App Store</span></span>
+<a class="btn btn-ghost" href="https://github.com/with-developer/MicMeter">GitHub에서 소스 보기</a>
+</div>
+<p class="fineprint">macOS 14 Sonoma 이상 · Apple 실리콘과 인텔 · 16개 언어</p>
+</div>
+<div class="hero-shot">
+<div class="menubar-chip"><img src="/assets/img/micmeter-gauge.png" width="96" height="48" alt="메뉴 막대의 MicMeter 게이지. 초록색 음량과 최고점 표시가 보인다">메뉴 막대에서</div>
+<picture><source srcset="/assets/img/micmeter-menu-ko.webp" type="image/webp"><img class="menu-shot" src="/assets/img/micmeter-menu-ko.png" width="376" height="151" alt="MicMeter 메뉴: 단축키가 붙은 마이크 끄기, 그 아래 음량을 볼 입력 장치와 시스템 기본값, 입력 장치 목록과 선택된 장치" fetchpriority="high" decoding="async"></picture>
+</div>
+</div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+<div class="wrap">
+<span class="eyebrow">기능</span>
+<h2 id="features-title">꼭 필요한 일만 해요</h2>
+<p class="section-intro">MicMeter가 하는 일은 하나예요. 마이크 소리가 얼마나 큰지 늘 보여 주고, 필요할 때 바로 끌 수 있게 해요.</p>
+<div class="features">
+<div class="feature">
+<h3>메뉴 막대의 실시간 게이지</h3>
+<p>목소리에 맞춰 막대가 움직여요. −60~0 dBFS를 초록·노랑·빨강 구간으로 보여 주고, 잠깐 남는 최고점 표시도 있어요. 큰 소리는 빨간 구간에 닿아요.</p>
+</div>
+<div class="feature">
+<h3>기본 입력 장치를 따라가요</h3>
+<p>시스템 기본 입력 장치를 읽고, 기본 장치가 바뀌면 함께 바뀌어요. 메뉴에서 내장 마이크, USB 마이크, 오디오 인터페이스, 가상 장치 중 하나를 직접 고를 수도 있어요.</p>
+</div>
+<div class="feature">
+<h3>AirPods 음질을 지켜요</h3>
+<p>블루투스 마이크를 열면 AirPods 같은 이어폰이 음질이 낮은 통화 모드로 바뀌어요. 그래서 블루투스 이어폰이 기본 입력이면 따로 요청하기 전까지 열지 않아요.</p>
+</div>
+<div class="feature">
+<h3>단축키 하나로 마이크 끄기</h3>
+<p>어느 앱에서든 <kbd>⌥⌘M</kbd>을 누르면 마이크가 꺼지고, 다시 누르면 켜져요. 꺼져 있는 동안 메뉴 막대에 빨간 마이크 아이콘이 보여요. 설정에서 단축키를 바꾸거나 끌 수 있고, 끌 장치를 따로 고를 수도 있어요.</p>
+</div>
+<div class="feature">
+<h3>종료하면 다시 켜요</h3>
+<p>MicMeter를 종료하면 MicMeter가 끈 마이크를 다시 켜요. 그때 연결이 끊겨 있던 마이크나, 강제 종료됐을 때의 마이크는 꺼진 채로 남아요. 이런 마이크는 기억해 두었다가 다시 연결되거나 다음에 열 때 꺼짐으로 표시하니, 단축키를 한 번 누르면 켜져요.</p>
+</div>
+<div class="feature">
+<h3>로그인 시 자동으로 열기</h3>
+<p>설정에서 ‘로그인 시 자동으로 열기’를 켜면 맥을 켤 때마다 게이지가 떠 있어요.</p>
+</div>
+<div class="feature">
+<h3>개인정보를 모으지 않아요</h3>
+<p>네트워크 코드가 없어요. 소리는 맥 안에서 음량을 재는 데만 쓰고, 녹음하거나 저장하거나 보내지 않아요. 계정, 분석, 추적도 없어요.</p>
+</div>
+<div class="feature">
+<h3>16개 언어</h3>
+<p>영어, 한국어, 일본어, 중국어(간체·번체), 독일어, 프랑스어, 스페인어, 이탈리아어, 포르투갈어(브라질), 러시아어, 네덜란드어, 폴란드어, 튀르키예어, 베트남어, 인도네시아어를 지원해요.</p>
+</div>
+<div class="feature">
+<h3>방해하지 않아요</h3>
+<p>Dock 아이콘도, 따로 관리할 창도 없어요. 메뉴 막대의 작은 게이지와 누르면 열리는 메뉴뿐이에요.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="screenshots" aria-labelledby="shots-title">
+<div class="wrap">
+<span class="eyebrow">스크린샷</span>
+<h2 id="shots-title">메뉴 하나와 작은 설정 창</h2>
+<div class="shots">
+<figure class="shot">
+<div class="frame"><picture><source srcset="/assets/img/micmeter-menu-ko.webp" type="image/webp"><img src="/assets/img/micmeter-menu-ko.png" width="376" height="151" alt="마이크 끄기 항목과 입력 장치 목록이 있는 MicMeter 메뉴" loading="lazy" decoding="async"></picture></div>
+<figcaption>게이지를 누르면 마이크를 끄거나, 음량을 볼 입력 장치를 고를 수 있어요.</figcaption>
+</figure>
+<figure class="shot">
+<div class="frame"><picture><source srcset="/assets/img/micmeter-settings-ko.webp" type="image/webp"><img src="/assets/img/micmeter-settings-ko.png" width="440" height="383" alt="MicMeter 설정: 로그인 시 자동으로 열기, 블루투스 이어폰일 때도 음량 보기, 음소거할 장치와 마이크 끄고 켜기 단축키" loading="lazy" decoding="async"></picture></div>
+<figcaption>설정: 로그인 시 자동으로 열기, 블루투스 이어폰, 끌 장치와 단축키.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section" id="uses" aria-labelledby="uses-title">
+<div class="wrap">
+<span class="eyebrow">쓰임새</span>
+<h2 id="uses-title">이럴 때 쓰세요</h2>
+<ul class="checks">
+<li><strong>화상 회의나 녹음 전에</strong>들어가기 전에 쓰려던 마이크가 내 목소리를 제대로 듣고 있는지 확인해요.</li>
+<li><strong>엉뚱한 마이크가 켜져 있을 때</strong>맥이 내장 마이크나 다른 입력 장치로 바뀌면 바로 알아챌 수 있어요.</li>
+<li><strong>마이크를 빨리 꺼야 할 때</strong>단축키 하나로 마이크 자체를 꺼서 모든 앱에 소리가 들어가지 않게 하고, 빨간 아이콘으로 꺼진 걸 확인해요.</li>
+<li><strong>방송, 팟캐스트, 내레이션</strong>소리가 너무 작지 않은지, 빨간 구간까지 치솟지 않는지 계속 볼 수 있어요.</li>
+<li><strong>이어폰으로 음악을 들을 때</strong>MicMeter 때문에 AirPods가 통화 모드로 바뀌지 않아요.</li>
+</ul>
+</div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+<div class="wrap">
+<span class="eyebrow">FAQ</span>
+<h2 id="faq-title">자주 묻는 질문</h2>
+<div class="faq">
+<details>
+<summary>MicMeter가 소리를 녹음하거나 어딘가로 보내나요?</summary>
+<div><p>아니요. 들어오는 신호에서 가장 큰 음량만 메모리에서 재서 게이지를 그려요. 소리를 녹음하거나 저장하거나 보내지 않고, 앱에 네트워크 코드가 아예 없어요. <a href="/ko/micmeter/privacy/">개인정보 처리방침</a>을 참고하세요.</p></div>
+</details>
+<details>
+<summary>왜 마이크 권한을 요청하나요?</summary>
+<div><p>macOS에서는 음량만 재더라도 마이크 신호를 읽으려면 권한이 필요해요. 허용하지 않았다면 MicMeter 메뉴에서 ‘마이크 권한 허용하기…’를 누르면 시스템 설정이 열려요.</p></div>
+</details>
+<details>
+<summary>AirPods 음량이 안 보여요.</summary>
+<div><p>블루투스 마이크를 열면 AirPods 같은 이어폰이 음질이 낮은 통화 모드로 바뀌어 음악 소리가 나빠질 수 있어요. 그래서 블루투스 이어폰이 기본 입력이면 열지 않고 사선이 그어진 마이크 아이콘을 보여 줘요. 그래도 음량을 보려면 MicMeter 메뉴에서 이어폰을 직접 고르거나, 설정에서 ‘블루투스 이어폰일 때도 음량 보기’를 켜세요.</p></div>
+</details>
+<details>
+<summary>단축키는 어느 마이크를 끄나요?</summary>
+<div><p>기본으로는 음량을 보여 주는 장치를 꺼요. 설정의 마이크 음소거 › 음소거할 장치에서 다른 장치를 고를 수 있어요. MicMeter는 macOS에서 그 장치 자체의 입력 음소거를 켜기 때문에, 다시 켤 때까지 그 장치를 쓰는 앱에는 소리가 들어가지 않아요.</p></div>
+</details>
+<details>
+<summary>‘이 장치는 음소거를 지원하지 않음’이라고 나와요.</summary>
+<div><p>일부 입력 장치는 macOS에 음소거 기능을 제공하지 않아요. 이런 장치도 음량은 볼 수 있지만 끌 수는 없어요.</p></div>
+</details>
+<details>
+<summary>단축키가 안 먹혀요.</summary>
+<div><p>다른 앱이 같은 단축키를 이미 쓰고 있을 수 있어요. 그러면 MicMeter 메뉴에 다른 앱이 쓰는 단축키라 등록하지 못했다고 나와요. 설정의 ‘마이크 끄고 켜기 단축키’에서 다른 단축키를 고르세요.</p></div>
+</details>
+<details>
+<summary>인텔 맥에서도 되나요?</summary>
+<div><p>네. macOS 14 Sonoma 이상이면 Apple 실리콘 맥과 인텔 맥 모두에서 돌아가요.</p></div>
+</details>
+<details>
+<summary>MicMeter는 오픈 소스인가요?</summary>
+<div><p>네. 소스 코드는 MIT 라이선스로 <a href="https://github.com/with-developer/MicMeter">GitHub</a>에 공개되어 있어요.</p></div>
+</details>
+</div>
+<p class="after-faq">더 많은 도움말은 <a href="/ko/micmeter/support/">지원 페이지</a>에 있어요.</p>
+</div>
+</section>
+
+<section class="section" id="requirements" aria-labelledby="req-title">
+<div class="wrap">
+<span class="eyebrow">요구 사항</span>
+<h2 id="req-title">필요한 것</h2>
+<dl class="spec">
+<dt>macOS</dt><dd>macOS 14 Sonoma 이상</dd>
+<dt>맥</dt><dd>Apple 실리콘 또는 인텔</dd>
+<dt>권한</dt><dd>마이크 접근(처음 열 때 물어봐요)</dd>
+<dt>언어</dt><dd>16개 언어</dd>
+<dt>라이선스</dt><dd>소스 코드는 MIT 라이선스</dd>
+</dl>
+</div>
+</section>
+
+<section class="section" id="download" aria-labelledby="download-title">
+<div class="wrap">
+<span class="eyebrow">다운로드</span>
+<h2 id="download-title">MicMeter 받기</h2>
+<div class="download">
+<div class="card">
+<span class="badge">출시 예정</span>
+<h3>Mac App Store</h3>
+<!-- APP STORE: 출시 뒤 아래 문단을 App Store 페이지 링크로 바꾼다. -->
+<p>MicMeter는 곧 Mac App Store에 나와요.</p>
+</div>
+<div class="card">
+<h3>소스에서 빌드하기</h3>
+<p>소스 코드는 <a href="https://github.com/with-developer/MicMeter">GitHub</a>에 있어요. Xcode가 설치되어 있다면:</p>
+<pre><code>git clone https://github.com/with-developer/MicMeter.git
+cd MicMeter
+./build.sh
+open build/MicMeter.app</code></pre>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<span>© 2026 With Developer</span>
+<nav aria-label="바닥글">
+<a href="/ko/">홈</a>
+<a href="/ko/micmeter/">MicMeter</a>
+<a href="/ko/micmeter/support/">지원</a>
+<a href="/ko/micmeter/privacy/">개인정보 처리방침</a>
+<a href="https://github.com/with-developer">GitHub</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
