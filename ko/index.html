@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>With Developer — 맥 앱과 오픈 소스 도구</title>
+<meta name="description" content="With Developer는 macOS 메뉴 막대에 마이크 음량을 보여 주는 MicMeter와, 리눅스 서버 보안 점검 도구 vmsctl, Rust로 만든 저지연 영상 코덱 emberwave 같은 오픈 소스 도구를 만들어요.">
+<link rel="canonical" href="https://with-developer.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://with-developer.github.io/">
+<link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/">
+<link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="With Developer">
+<meta property="og:title" content="With Developer — 맥 앱과 오픈 소스 도구">
+<meta property="og:description" content="With Developer는 macOS 메뉴 막대에 마이크 음량을 보여 주는 MicMeter와, 리눅스 서버 보안 점검 도구 vmsctl, Rust로 만든 저지연 영상 코덱 emberwave 같은 오픈 소스 도구를 만들어요.">
+<meta property="og:url" content="https://with-developer.github.io/ko/">
+<meta property="og:image" content="https://with-developer.github.io/assets/img/og-home.png">
+<meta property="og:image:alt" content="With Developer">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="With Developer — 맥 앱과 오픈 소스 도구">
+<meta name="twitter:description" content="With Developer는 macOS 메뉴 막대에 마이크 음량을 보여 주는 MicMeter와, 리눅스 서버 보안 점검 도구 vmsctl, Rust로 만든 저지연 영상 코덱 emberwave 같은 오픈 소스 도구를 만들어요.">
+<meta name="twitter:image" content="https://with-developer.github.io/assets/img/og-home.png">
+<meta name="twitter:image:alt" content="With Developer">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://with-developer.github.io/#org",
+      "name": "With Developer",
+      "url": "https://with-developer.github.io/",
+      "email": "miki3079@gmail.com",
+      "logo": "https://with-developer.github.io/assets/img/app-icon-512.png",
+      "sameAs": [
+        "https://github.com/with-developer"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://with-developer.github.io/#website",
+      "url": "https://with-developer.github.io/",
+      "name": "With Developer",
+      "inLanguage": [
+        "en",
+        "ko"
+      ],
+      "publisher": {
+        "@id": "https://with-developer.github.io/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/ko/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>With Developer</a>
+<nav class="site-nav" aria-label="사이트">
+<a href="/ko/#products">제품</a>
+<a href="/ko/#contact" class="hide-sm">연락처</a>
+<a class="lang" href="/" hreflang="en" lang="en">English</a>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<section class="home-hero">
+<div class="wrap">
+<div class="meter-line" aria-hidden="true"></div>
+<h1>With Developer</h1>
+<p>맥을 위한 작고 쓸모 있는 앱, 그리고 서버와 영상을 위한 오픈 소스 도구를 만드는 1인 개발자예요.</p>
+</div>
+</section>
+
+<section class="section" id="products" aria-labelledby="products-title">
+<div class="wrap">
+<h2 id="products-title">제품</h2>
+<div class="cards">
+<a class="card" href="/ko/micmeter/">
+<div class="card-head">
+<picture><source srcset="/assets/img/app-icon-256.webp" type="image/webp"><img class="card-icon" src="/assets/img/app-icon-256.png" width="52" height="52" alt=""></picture>
+<div><h3>MicMeter</h3><span class="kind">맥 앱 · Mac App Store 출시 예정</span></div>
+</div>
+<p>macOS 메뉴 막대에 마이크 입력 음량을 실시간 게이지로 보여 주고, 어느 앱에서든 단축키 하나로 마이크를 끄고 켜요.</p>
+<span class="more">자세히 보기 →</span>
+</a>
+<a class="card" href="/vmsctl/" hreflang="en">
+<div class="card-head">
+<span class="card-glyph" aria-hidden="true">&gt;_</span>
+<div><h3>vmsctl</h3><span class="kind">오픈 소스 · 리눅스 서버</span></div>
+</div>
+<p>리눅스 서버의 보안 설정을 점검해요. 판정마다 근거를 남기고, 추측으로 통과 처리하지 않으며, 여러 서버를 한 화면에서 봐요. 읽기 전용 Go 실행 파일 하나로 KISA 주요정보통신기반시설 기준과 DISA STIG(Ubuntu 22.04) 기준을 지원해요.</p>
+<span class="more">vmsctl 열기 (영어) →</span>
+</a>
+<a class="card" href="/emberwave/" hreflang="en">
+<div class="card-head">
+<span class="card-glyph" aria-hidden="true">≋</span>
+<div><h3>emberwave</h3><span class="kind">오픈 소스 · 영상 코덱</span></div>
+</div>
+<p>PyroWave의 저지연 웨이블릿 영상 코덱을 Rust와 WGSL로 wgpu 위에 다시 쓴 프로젝트예요. Metal, Vulkan, DX12, WebGPU에서 돌고, C API와 iOS XCFramework, 브라우저 플레이어를 함께 제공해요.</p>
+<span class="more">emberwave 열기 (영어) →</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+<div class="wrap">
+<h2 id="contact-title">연락처</h2>
+<p class="section-intro">질문, 버그 제보, 아이디어 모두 환영해요.</p>
+<ul class="contact-list">
+<li><span class="label">이메일</span><a href="mailto:miki3079@gmail.com">miki3079@gmail.com</a></li>
+<li><span class="label">GitHub</span><a href="https://github.com/with-developer">github.com/with-developer</a></li>
+</ul>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<span>© 2026 With Developer</span>
+<nav aria-label="바닥글">
+<a href="/ko/">홈</a>
+<a href="/ko/micmeter/">MicMeter</a>
+<a href="/ko/micmeter/support/">지원</a>
+<a href="/ko/micmeter/privacy/">개인정보 처리방침</a>
+<a href="https://github.com/with-developer">GitHub</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

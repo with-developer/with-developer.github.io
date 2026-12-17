@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicMeter — Microphone level meter for the Mac menu bar</title>
+<meta name="description" content="MicMeter shows your microphone’s input level as a live gauge in the macOS menu bar, and mutes the mic with a global shortcut. No data collected. For macOS 14 or later.">
+<link rel="canonical" href="https://with-developer.github.io/micmeter/">
+<link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/">
+<link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/">
+<link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="With Developer">
+<meta property="og:title" content="MicMeter — Microphone level meter for the Mac menu bar">
+<meta property="og:description" content="MicMeter shows your microphone’s input level as a live gauge in the macOS menu bar, and mutes the mic with a global shortcut. No data collected. For macOS 14 or later.">
+<meta property="og:url" content="https://with-developer.github.io/micmeter/">
+<meta property="og:image" content="https://with-developer.github.io/assets/img/og-micmeter.png">
+<meta property="og:image:alt" content="The MicMeter app icon, its gauge and its menu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MicMeter — Microphone level meter for the Mac menu bar">
+<meta name="twitter:description" content="MicMeter shows your microphone’s input level as a live gauge in the macOS menu bar, and mutes the mic with a global shortcut. No data collected. For macOS 14 or later.">
+<meta name="twitter:image" content="https://with-developer.github.io/assets/img/og-micmeter.png">
+<meta name="twitter:image:alt" content="The MicMeter app icon, its gauge and its menu">
+<!-- Price: MicMeter is not released yet. After release, add to the SoftwareApplication below:
+     "offers": {"@type": "Offer", "price": "0.99", "priceCurrency": "USD"},
+     "downloadUrl": "https://apps.apple.com/app/idXXXXXXXXXX"
+     Once there are App Store ratings, also add "aggregateRating" (ratingValue, ratingCount)
+     and "review", using only ratings and reviews shown on the App Store page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://with-developer.github.io/micmeter/#app",
+      "name": "MicMeter",
+      "url": "https://with-developer.github.io/micmeter/",
+      "description": "A macOS menu bar app that shows the input level of a microphone as a live gauge, and mutes the microphone with a global shortcut.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14.0 or later",
+      "softwareRequirements": "macOS 14.0 or later; microphone access",
+      "image": "https://with-developer.github.io/assets/img/app-icon-512.png",
+      "screenshot": [
+        "https://with-developer.github.io/assets/img/micmeter-menu-en.png",
+        "https://with-developer.github.io/assets/img/micmeter-settings-en.png"
+      ],
+      "featureList": [
+        "Live input level gauge in the menu bar (-60 to 0 dBFS, peak hold)",
+        "Follows the system default input, or a device picked in the menu",
+        "Does not open Bluetooth earbuds unless asked, to avoid call mode",
+        "Global shortcut to mute and unmute the microphone (default Option-Command-M)",
+        "Unmutes the microphones it muted when it quits",
+        "Open at login",
+        "No network access, no data collection",
+        "16 languages"
+      ],
+      "inLanguage": [
+        "en",
+        "ko",
+        "ja",
+        "zh-Hans",
+        "zh-Hant",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt-BR",
+        "ru",
+        "nl",
+        "pl",
+        "tr",
+        "vi",
+        "id"
+      ],
+      "author": {
+        "@id": "https://with-developer.github.io/#org"
+      },
+      "publisher": {
+        "@id": "https://with-developer.github.io/#org"
+      },
+      "license": "https://opensource.org/licenses/MIT",
+      "sameAs": [
+        "https://github.com/with-developer/MicMeter"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://with-developer.github.io/#org",
+      "name": "With Developer",
+      "url": "https://with-developer.github.io/",
+      "logo": "https://with-developer.github.io/assets/img/app-icon-512.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://with-developer.github.io/micmeter/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does MicMeter record or upload my audio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MicMeter reads the incoming signal only to measure its peak level, in memory, to draw the gauge. Audio is never recorded, saved or sent anywhere, and the app has no network code at all. See the privacy policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does MicMeter ask for microphone access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS asks for permission before any app can read a microphone signal, even just to measure its level. If you said no, choose “Allow Microphone Access…” in the MicMeter menu to open System Settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there no level for my AirPods?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Opening a Bluetooth microphone switches earbuds like AirPods to a lower-quality call mode, which can make music sound worse. So when Bluetooth earbuds are the default input, MicMeter shows a crossed-out mic instead of opening them. To see their level anyway, pick them in the MicMeter menu, or turn on “Show level for Bluetooth earbuds” in Settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which microphone does the shortcut mute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By default, the device whose level is shown. You can choose a different one under Microphone Mute › Device to mute in Settings. MicMeter turns on that device’s own input mute in macOS, so apps using it hear silence until you unmute."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "It says “This device can’t be muted.”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some input devices don’t offer macOS a mute control. MicMeter can still show their level, but it can’t mute them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The shortcut doesn’t work.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Another app may already use the same shortcut. In that case the MicMeter menu says the shortcut is in use by another app. Choose a different one under Mute/unmute shortcut in Settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it run on Intel Macs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. MicMeter runs on Macs with Apple silicon or Intel processors, on macOS 14 Sonoma or later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is MicMeter open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The source code is on GitHub under the MIT license."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>With Developer</a>
+<nav class="site-nav" aria-label="Site">
+<a href="/micmeter/" aria-current="page" class="hide-sm">MicMeter</a>
+<a href="/micmeter/support/">Support</a>
+<a href="/micmeter/privacy/" class="hide-sm">Privacy</a>
+<a class="lang" href="/ko/micmeter/" hreflang="ko" lang="ko">한국어</a>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<section class="product-hero">
+<div class="wrap">
+<div>
+<picture><source srcset="/assets/img/app-icon-512.webp" type="image/webp"><img class="app-icon" src="/assets/img/app-icon-512.png" width="104" height="104" alt="MicMeter app icon"></picture>
+<h1>MicMeter</h1>
+<p class="tagline">See your mic level in the menu bar.</p>
+<p class="lede">MicMeter puts a small live gauge in your Mac’s menu bar, so you can tell at a glance that the right microphone is hearing you, and mute it from any app with one shortcut.</p>
+<div class="actions">
+<!-- APP STORE: after release, replace this span with
+     <a class="btn btn-store" href="https://apps.apple.com/app/idXXXXXXXXXX">Download on the Mac App Store</a> -->
+<span class="btn btn-store" aria-disabled="true"><span><small>Coming soon to the</small>Mac App Store</span></span>
+<a class="btn btn-ghost" href="https://github.com/with-developer/MicMeter">View source on GitHub</a>
+</div>
+<p class="fineprint">macOS 14 Sonoma or later · Apple silicon and Intel · 16 languages</p>
+</div>
+<div class="hero-shot">
+<div class="menubar-chip"><img src="/assets/img/micmeter-gauge.png" width="96" height="48" alt="The MicMeter gauge in the menu bar, showing a green level with a peak-hold mark">In the menu bar</div>
+<picture><source srcset="/assets/img/micmeter-menu-en.webp" type="image/webp"><img class="menu-shot" src="/assets/img/micmeter-menu-en.png" width="397" height="151" alt="The MicMeter menu: Mute Microphone with its shortcut, then Show Level For with System Default and a list of input devices, one of them checked" fetchpriority="high" decoding="async"></picture>
+</div>
+</div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+<div class="wrap">
+<span class="eyebrow">Features</span>
+<h2 id="features-title">Everything it does, nothing it doesn’t</h2>
+<p class="section-intro">MicMeter does one job: it shows how loud your microphone is, all the time, and lets you mute it quickly.</p>
+<div class="features">
+<div class="feature">
+<h3>A live gauge in the menu bar</h3>
+<p>The bar moves with your voice, from −60 to 0 dBFS, through green, yellow and red zones, with a short peak-hold mark. Loud peaks land in the red.</p>
+</div>
+<div class="feature">
+<h3>Follows your default input</h3>
+<p>MicMeter reads the system default input and switches when it changes. Or pick any input device from the menu: the built-in mic, a USB mic, an audio interface or a virtual device.</p>
+</div>
+<div class="feature">
+<h3>Leaves your AirPods alone</h3>
+<p>Opening a Bluetooth mic switches earbuds like AirPods to a lower-quality call mode. So MicMeter doesn’t open Bluetooth earbuds that are the default input unless you ask it to.</p>
+</div>
+<div class="feature">
+<h3>Mute with one shortcut</h3>
+<p>Press <kbd>⌥⌘M</kbd> in any app to mute or unmute the mic. A red crossed-out mic shows in the menu bar while it’s muted. Change the shortcut, turn it off, or choose a different device to mute in Settings.</p>
+</div>
+<div class="feature">
+<h3>Unmutes when it quits</h3>
+<p>When you quit MicMeter, it unmutes the mics it muted. A mic that’s unplugged at that moment, or any mic if MicMeter is force-quit, stays muted. MicMeter remembers it and shows it as muted when it’s back, so one press of the shortcut unmutes it.</p>
+</div>
+<div class="feature">
+<h3>Opens at login</h3>
+<p>Turn on “Open at Login” in Settings, and the gauge is there whenever you start your Mac.</p>
+</div>
+<div class="feature">
+<h3>Private by design</h3>
+<p>No network code. Sound is only measured for its level, in memory, and is never recorded, saved or sent. No accounts, no analytics, no tracking.</p>
+</div>
+<div class="feature">
+<h3>16 languages</h3>
+<p>English, Korean, Japanese, Simplified and Traditional Chinese, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Dutch, Polish, Turkish, Vietnamese and Indonesian.</p>
+</div>
+<div class="feature">
+<h3>Stays out of the way</h3>
+<p>No Dock icon and no window to manage: just a small gauge in the menu bar, and a menu when you click it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="screenshots" aria-labelledby="shots-title">
+<div class="wrap">
+<span class="eyebrow">Screenshots</span>
+<h2 id="shots-title">A menu and a small settings window</h2>
+<div class="shots">
+<figure class="shot">
+<div class="frame"><picture><source srcset="/assets/img/micmeter-menu-en.webp" type="image/webp"><img src="/assets/img/micmeter-menu-en.png" width="397" height="151" alt="The MicMeter menu with the mute item and the input device list" loading="lazy" decoding="async"></picture></div>
+<figcaption>Click the gauge to mute the mic, or to choose which input device to show.</figcaption>
+</figure>
+<figure class="shot">
+<div class="frame"><picture><source srcset="/assets/img/micmeter-settings-en.webp" type="image/webp"><img src="/assets/img/micmeter-settings-en.png" width="440" height="397" alt="MicMeter Settings: Open at Login, Show level for Bluetooth earbuds, and Microphone Mute with the device to mute and the mute/unmute shortcut" loading="lazy" decoding="async"></picture></div>
+<figcaption>Settings: open at login, Bluetooth earbuds, the device to mute and the shortcut.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section" id="uses" aria-labelledby="uses-title">
+<div class="wrap">
+<span class="eyebrow">When to use it</span>
+<h2 id="uses-title">When it helps</h2>
+<ul class="checks">
+<li><strong>Before a call or a recording</strong>Check that the mic you expect is really picking you up, before you join.</li>
+<li><strong>When the wrong mic is on</strong>Notice right away when your Mac has switched to the built-in mic or another input.</li>
+<li><strong>When you need to mute fast</strong>One shortcut mutes the mic itself, so every app hears silence, and the red icon tells you it’s muted.</li>
+<li><strong>Streaming, podcasts and voice-over</strong>Keep an eye on your level, so you’re not too quiet and not peaking in the red.</li>
+<li><strong>Earbuds for music</strong>Listen with AirPods without MicMeter switching them to call mode.</li>
+</ul>
+</div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+<div class="wrap">
+<span class="eyebrow">FAQ</span>
+<h2 id="faq-title">Frequently asked questions</h2>
+<div class="faq">
+<details>
+<summary>Does MicMeter record or upload my audio?</summary>
+<div><p>No. MicMeter reads the incoming signal only to measure its peak level, in memory, to draw the gauge. Audio is never recorded, saved or sent anywhere, and the app has no network code at all. See the <a href="/micmeter/privacy/">privacy policy</a>.</p></div>
+</details>
+<details>
+<summary>Why does MicMeter ask for microphone access?</summary>
+<div><p>macOS asks for permission before any app can read a microphone signal, even just to measure its level. If you said no, choose “Allow Microphone Access…” in the MicMeter menu to open System Settings.</p></div>
+</details>
+<details>
+<summary>Why is there no level for my AirPods?</summary>
+<div><p>Opening a Bluetooth microphone switches earbuds like AirPods to a lower-quality call mode, which can make music sound worse. So when Bluetooth earbuds are the default input, MicMeter shows a crossed-out mic instead of opening them. To see their level anyway, pick them in the MicMeter menu, or turn on “Show level for Bluetooth earbuds” in Settings.</p></div>
+</details>
+<details>
+<summary>Which microphone does the shortcut mute?</summary>
+<div><p>By default, the device whose level is shown. You can choose a different one under Microphone Mute › Device to mute in Settings. MicMeter turns on that device’s own input mute in macOS, so apps using it hear silence until you unmute.</p></div>
+</details>
+<details>
+<summary>It says “This device can’t be muted.”</summary>
+<div><p>Some input devices don’t offer macOS a mute control. MicMeter can still show their level, but it can’t mute them.</p></div>
+</details>
+<details>
+<summary>The shortcut doesn’t work.</summary>
+<div><p>Another app may already use the same shortcut. In that case the MicMeter menu says the shortcut is in use by another app. Choose a different one under Mute/unmute shortcut in Settings.</p></div>
+</details>
+<details>
+<summary>Does it run on Intel Macs?</summary>
+<div><p>Yes. MicMeter runs on Macs with Apple silicon or Intel processors, on macOS 14 Sonoma or later.</p></div>
+</details>
+<details>
+<summary>Is MicMeter open source?</summary>
+<div><p>Yes. The source code is on <a href="https://github.com/with-developer/MicMeter">GitHub</a> under the MIT license.</p></div>
+</details>
+</div>
+<p class="after-faq">More help is on the <a href="/micmeter/support/">support page</a>.</p>
+</div>
+</section>
+
+<section class="section" id="requirements" aria-labelledby="req-title">
+<div class="wrap">
+<span class="eyebrow">Requirements</span>
+<h2 id="req-title">What you need</h2>
+<dl class="spec">
+<dt>macOS</dt><dd>macOS 14 Sonoma or later</dd>
+<dt>Mac</dt><dd>Apple silicon or Intel</dd>
+<dt>Permission</dt><dd>Microphone access, asked for on first launch</dd>
+<dt>Languages</dt><dd>16 languages</dd>
+<dt>License</dt><dd>Source code under the MIT license</dd>
+</dl>
+</div>
+</section>
+
+<section class="section" id="download" aria-labelledby="download-title">
+<div class="wrap">
+<span class="eyebrow">Download</span>
+<h2 id="download-title">Get MicMeter</h2>
+<div class="download">
+<div class="card">
+<span class="badge">Coming soon</span>
+<h3>Mac App Store</h3>
+<!-- APP STORE: after release, replace the paragraph below with a link to the App Store page. -->
+<p>MicMeter is coming soon to the Mac App Store.</p>
+</div>
+<div class="card">
+<h3>Build from source</h3>
+<p>The source code is on <a href="https://github.com/with-developer/MicMeter">GitHub</a>. With Xcode installed:</p>
+<pre><code>git clone https://github.com/with-developer/MicMeter.git
+cd MicMeter
+./build.sh
+open build/MicMeter.app</code></pre>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<span>© 2026 With Developer</span>
+<nav aria-label="Footer">
+<a href="/">Home</a>
+<a href="/micmeter/">MicMeter</a>
+<a href="/micmeter/support/">Support</a>
+<a href="/micmeter/privacy/">Privacy Policy</a>
+<a href="https://github.com/with-developer">GitHub</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

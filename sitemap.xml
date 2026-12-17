@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://with-developer.github.io/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/ko/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/micmeter/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/ko/micmeter/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/micmeter/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/support/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/support/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/ko/micmeter/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/support/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/support/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/micmeter/privacy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/privacy/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/ko/micmeter/privacy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://with-developer.github.io/micmeter/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://with-developer.github.io/ko/micmeter/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://with-developer.github.io/micmeter/privacy/"/>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/vmsctl/</loc>
+  </url>
+  <url>
+    <loc>https://with-developer.github.io/emberwave/</loc>
+  </url>
+</urlset>
