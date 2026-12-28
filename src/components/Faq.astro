@@ -1,0 +1,17 @@
+---
+import type { Faq } from '../apps/types';
+interface Props {
+  items: Faq[];
+}
+---
+
+<div class="faq">
+  {
+    Astro.props.items.map(({ q, a }) => (
+      <details>
+        <summary>{q}</summary>
+        <p set:html={a} />
+      </details>
+    ))
+  }
+</div>

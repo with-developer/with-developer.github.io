@@ -1,0 +1,276 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import AppPage from '../../../layouts/AppPage.astro';
+import Faq from '../../../components/Faq.astro';
+import { apps } from '../../../apps';
+import type { App } from '../../../apps/types';
+import { breadcrumbs, faqPage, graph, organization, software } from '../../../lib/schema';
+import { langParam, langs, localPath, ui, type Lang } from '../../../site';
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => apps.map((app) => ({ params: { lang: langParam(lang), app: app.slug }, props: { lang, app } })));
+
+const { lang, app } = Astro.props as { lang: Lang; app: App };
+const { Hero, Explain } = app;
+const t = app.text[lang];
+const path = `/${app.slug}/`;
+const screenshot = await getImage({ src: t.settings.image, format: 'png' });
+const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
+---
+
+<AppPage
+  app={app}
+  lang={lang}
+  page=""
+  title={t.title}
+  description={t.description}
+  schema={graph(
+    software(app, lang, [screenshot.src]),
+    organization(),
+    breadcrumbs(lang, [app.name, path]),
+    faqPage(lang, path, t.faq),
+  )}
+>
+  <div class="night hero">
+    <div class="wrap">
+      <div class="words">
+        <p class="name">
+          <Picture src={app.icon} width={64} densities={[1, 2, 3]} formats={['webp']} alt="" loading="eager" />{app.name}
+        </p>
+        <h1>{t.headline}</h1>
+        <p class="lede">{t.lede}</p>
+        <div class="actions">
+          <a class="btn" href={t.storeUrl}>{t.storeLabel}</a>
+          <a class="btn ghost" href={app.repo}>{t.sourceLabel}</a>
+        </div>
+        <p class="fine">{t.price.label}<br />{t.requirements}</p>
+      </div>
+      <Hero lang={lang} />
+    </div>
+  </div>
+
+  {Explain && <Explain lang={lang} />}
+
+  <div class="soft">
+    <div class="wrap section features">
+      {
+        t.features.map(({ title, items }) => (
+          <section>
+            <h2>{title}</h2>
+            <div class="items">
+              {items.map(({ name, text }) => (
+                <div>
+                  <h3>{name}</h3>
+                  <p set:html={text} />
+                </div>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="wrap section settings">
+    <div class="shot">
+      <Picture src={t.settings.image} width={440} densities={[1, 2]} formats={['avif', 'webp']} alt={t.settings.alt} />
+    </div>
+    <div>
+      <h2>{t.settings.title}</h2>
+      <p>{t.settings.text}</p>
+      <ul>
+        {t.settings.points.map((point) => <li>{point}</li>)}
+      </ul>
+      <h2 class="uses">{t.uses.title}</h2>
+      <dl>
+        {
+          t.uses.items.map(({ name, text }) => (
+            <>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <div class="soft">
+    <section class="wrap section questions" id="faq">
+      <div>
+        <h2>{ui[lang].faq}</h2>
+        <p>{before}<a href={localPath(lang, `${path}support/`)}>{link}</a>{after}</p>
+      </div>
+      <Faq items={t.faq} />
+    </section>
+  </div>
+
+  <section class="night" id="download">
+    <div class="wrap section get">
+      <div>
+        <h2>{t.download.title}</h2>
+        <p>{t.download.text}</p>
+        <a class="btn" href={t.storeUrl}>{t.storeLabel}</a>
+      </div>
+      <div>
+        <dl class="spec">
+          {
+            t.download.spec.map(([name, value]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <details>
+          <summary>{t.download.build}</summary>
+          <pre><code>{app.build}</code></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+</AppPage>
+
+<style>
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 24px 56px;
+    padding-top: clamp(40px, 5vw, 72px);
+  }
+  .words {
+    padding-bottom: clamp(40px, 6vw, 80px);
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px -6px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    max-width: 32em;
+    margin: 22px 0 28px;
+    color: var(--night-ink-2);
+    font-size: 1.125rem;
+  }
+  .fine {
+    margin: 20px 0 0;
+    color: var(--night-ink-2);
+    font-size: 0.95rem;
+  }
+
+  .features {
+    display: grid;
+    gap: clamp(48px, 6vw, 80px);
+  }
+  .features h2 {
+    margin-bottom: 0.8em;
+  }
+  .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 32px 40px;
+  }
+  .items p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px 64px;
+    align-items: center;
+  }
+  .shot {
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 4vw, 52px);
+    border-radius: 24px;
+    background: linear-gradient(150deg, #cce6d6, #dbdbf2 50%, #f2ebd6);
+  }
+  .shot :global(img) {
+    border-radius: 26px;
+    box-shadow: 0 24px 48px rgb(30 34 60 / 28%);
+  }
+  .settings h2 {
+    margin-bottom: 0.4em;
+  }
+  .settings ul {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--ink-2);
+  }
+  .settings .uses {
+    margin-top: 1.6em;
+  }
+  dl {
+    margin: 0;
+  }
+  .settings dt {
+    margin-top: 14px;
+    font-weight: 600;
+  }
+  .settings dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .questions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px 48px;
+  }
+  .questions h2 {
+    margin-bottom: 0.4em;
+  }
+
+  .get {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 40px 64px;
+  }
+  .get h2 {
+    margin-bottom: 0.4em;
+  }
+  .get > div > p {
+    margin-bottom: 24px;
+    color: var(--night-ink-2);
+  }
+  .spec div {
+    display: grid;
+    grid-template-columns: 8em minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 11px;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+  }
+  .spec dt {
+    color: var(--night-ink-2);
+  }
+  .spec dd {
+    margin: 0;
+  }
+  .get summary {
+    padding-block: 14px;
+    cursor: pointer;
+  }
+  .get pre {
+    background: rgb(255 255 255 / 8%);
+  }
+
+  @media (max-width: 860px) {
+    .hero .wrap,
+    .questions,
+    .settings,
+    .get {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .words {
+      padding-bottom: 8px;
+    }
+  }
+</style>
