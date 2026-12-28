@@ -13,6 +13,9 @@ export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: langP
 const { lang } = Astro.props as { lang: Lang };
 const t = home[lang];
 const u = ui[lang];
+/** The first card is wide and the others go in pairs. One left over at the end is wide too. */
+const count = apps.length + tools.length;
+const isWide = (i: number) => i === 0 || (i === count - 1 && count % 2 === 0);
 ---
 
 <Base
@@ -29,31 +32,31 @@ const u = ui[lang];
 
   <section class="wrap products" id="products" aria-label={u.products}>
     {
-      apps.map(({ name, slug, text, Card }) => (
-        <a class="product app wide night" href={localPath(lang, `/${slug}/`)}>
+      apps.map(({ name, slug, text, Card }, i) => (
+        <article class:list={['product', 'app', 'night', { wide: isWide(i) }]}>
           <div class="words">
             <h2>{name}</h2>
             <p class="kind">{text[lang].kind} · Mac App Store</p>
             <p>{text[lang].summary}</p>
-            <span class="more">{text[lang].more}</span>
+            <a class="more" href={localPath(lang, `/${slug}/`)}>{text[lang].more}</a>
           </div>
           <Card />
-        </a>
+        </article>
       ))
     }
     {
-      tools.map(({ id, name, wide, text: { [lang]: tool } }) => (
-        <a class:list={['product', id, { wide }]} href={tool.href} hreflang={tool.hreflang}>
+      tools.map(({ id, name, text: { [lang]: tool } }, i) => (
+        <article class:list={['product', id, { wide: isWide(apps.length + i) }]}>
           <div class="words">
             <h2>{name}</h2>
             <p class="kind">{tool.kind}</p>
             <p>{tool.summary}</p>
-            <span class="more">{tool.more}</span>
+            <a class="more" href={tool.href} hreflang={tool.hreflang}>{tool.more}</a>
           </div>
           {id === 'vmsctl' && <Dashboard lang={lang} />}
           {id === 'emberwave' && <Wavelet />}
           {id === 'dreamhack' && <ReadmeCards />}
-        </a>
+        </article>
       ))
     }
   </section>
@@ -84,10 +87,11 @@ const u = ui[lang];
     gap: 20px;
   }
   .product {
+    position: relative;
     display: grid;
+    grid-template-rows: 1fr auto;
     overflow: hidden;
     border-radius: 24px;
-    text-decoration: none;
   }
   .words {
     display: flex;
@@ -108,6 +112,7 @@ const u = ui[lang];
   }
   .more {
     margin-top: auto;
+    color: inherit;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -116,25 +121,46 @@ const u = ui[lang];
   .product:hover .more {
     text-decoration-thickness: 2px;
   }
+  /* The link covers its card. In the dark theme it also draws the card's edge. */
+  .more::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 24px;
+    box-shadow: inset 0 0 0 1px light-dark(transparent, var(--line));
+  }
+  .more:focus-visible {
+    outline: none;
+  }
+  .more:focus-visible::after {
+    outline: 3px solid;
+    outline-offset: -3px;
+  }
   .wide {
     grid-column: 1 / -1;
+    grid-template-rows: auto;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     min-height: 320px;
   }
+  /* In a pair both pictures are as tall as each other. */
+  .app :global(.card-picture),
+  .emberwave :global(svg),
+  .dreamhack :global(.readme) {
+    height: 275px;
+  }
   .app :global(.card-picture) {
-    padding-top: 44px;
     padding-right: 44px;
   }
-  .app {
-    box-shadow: inset 0 0 0 1px light-dark(transparent, var(--line));
+  .app.wide :global(.card-picture) {
+    height: 100%;
+    padding-top: 44px;
   }
   .vmsctl {
-    grid-template-rows: 1fr auto;
     background: light-dark(#e4edfb, #17263f);
     color: light-dark(#10213d, #e6eefb);
   }
   .emberwave {
-    grid-template-rows: 1fr auto;
     background: #1d100b;
     color: #ffe9dd;
   }
@@ -143,8 +169,13 @@ const u = ui[lang];
     color: light-dark(#0c2e25, #dff5ed);
   }
   .dreamhack :global(.readme) {
+    margin-inline: clamp(24px, 3vw, 40px);
+  }
+  .dreamhack.wide :global(.readme) {
+    /* As tall as the words beside it. */
+    contain: size;
+    height: auto;
     margin: 44px 44px 0 0;
-    max-height: 320px;
   }
   .contact h2 {
     margin-bottom: 0.4em;
@@ -164,11 +195,14 @@ const u = ui[lang];
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto 190px;
     }
-    .dreamhack :global(.readme) {
+    .dreamhack.wide :global(.readme) {
       margin: 0 24px;
     }
-    .app :global(.card-picture) {
+    .app.wide :global(.card-picture) {
       padding: 0 24px 0 0;
+    }
+    .emberwave :global(svg) {
+      height: auto;
     }
   }
 </style>

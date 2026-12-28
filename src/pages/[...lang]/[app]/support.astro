@@ -43,11 +43,11 @@ const path = `/${app.slug}/support/`;
       </div>
     </dl>
 
-    <h2>{u.faq}</h2>
-    <Faq items={t.faq} />
-
     <h2>{t.includeTitle}</h2>
     <ul>{t.include.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>{u.faq}</h2>
+    <Faq items={t.faq} />
 
     <h2>{u.privacy}</h2>
     <p>{t.privacy} <a href={localPath(lang, `/${app.slug}/privacy/`)}>{u.privacy}</a></p>
@@ -61,10 +61,18 @@ const path = `/${app.slug}/support/`;
     gap: 16px;
     margin: 28px 0 0;
   }
+  /* The whole box is the link. */
   .ways div {
+    position: relative;
     padding: 18px 20px;
     border-radius: 14px;
     background: var(--soft);
+  }
+  .ways a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
   }
   .ways dt {
     color: var(--ink-2);

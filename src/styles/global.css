@@ -13,10 +13,10 @@
   --night-ink: #f4f5f7;
   --night-ink-2: #b9bec9;
   /* A Mac menu bar, and a selected menu item. */
-  --bar-a: #64799d;
-  --bar-b: #41628f;
+  --bar-a: #263c5e;
+  --bar-b: #1f3557;
   --blue: #2560b8;
-  --blue-strong: #255fb8;
+  --blue-strong: #1b4c96;
   /* The gauge, as the app draws it: zones end at -20, -9 and 0 dBFS on a 60 dB scale. */
   --green: #14db42;
   --yellow: #ffcc00;
@@ -54,7 +54,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 17px/1.62 var(--font);
+  font: 1.0625rem/1.62 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -174,8 +174,9 @@ pre {
 .site-header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 12px;
   min-height: 60px;
 }
 
@@ -227,7 +228,7 @@ pre {
 }
 
 /* The page ends with the same address. */
-@media (max-width: 420px) {
+@media (max-width: 400px) {
   .site-header .to-contact {
     display: none;
   }
@@ -262,10 +263,16 @@ pre {
 }
 
 .site-footer a {
-  display: inline-block;
-  padding-block: 3px;
+  display: block;
+  padding-block: 6px;
   color: inherit;
   text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .site-footer a {
+    padding-block: 10px;
+  }
 }
 
 .site-footer a:hover {
@@ -386,6 +393,8 @@ pre {
 }
 
 .doc .up a {
+  display: inline-block;
+  padding-block: 10px;
   text-decoration: none;
 }
 

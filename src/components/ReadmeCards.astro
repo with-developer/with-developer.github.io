@@ -17,20 +17,21 @@ import solves from '../assets/dreamhack/solves.svg';
 <style>
   .readme {
     border-radius: 14px 14px 0 0;
-    background: #fff;
-    color: #59636e;
+    background: light-dark(#fff, #0d1117);
+    color: light-dark(#59636e, #9198a1);
     box-shadow: 0 10px 40px rgb(6 40 32 / 0.18);
     overflow: hidden;
   }
   p {
     margin: 0;
     padding: 10px 20px;
-    border-bottom: 1px solid #d1d9e0;
+    border-bottom: 1px solid light-dark(#d1d9e0, #3d444d);
     font: 600 13px/1.5 var(--mono);
   }
+  /* Two cards side by side, or one on a phone. */
   .readme div {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(175px, 40%)), 1fr));
     gap: 14px;
     padding: 18px 20px 0;
   }

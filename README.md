@@ -28,6 +28,8 @@ The home page, the footer, the three pages in both languages, the sitemap, the l
 
 A tool that has a site of its own only needs an entry in `tools` in `src/home.ts`, and its colors and picture in `src/pages/[...lang]/index.astro`.
 
+On the home page the first card is wide and the others go in pairs. One left over at the end is wide too, so check a new card at both widths.
+
 ## Korean text
 
 Write sentences in 합니다체, and headings as short phrases. Quote an app’s own words exactly as the app shows them, even when the app uses another tone.

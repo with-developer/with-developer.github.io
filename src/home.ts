@@ -8,7 +8,7 @@ export const home = {
       'With Developer makes MicMeter, a microphone level meter for the Mac menu bar, and open-source tools: vmsctl for Linux security audits, the emberwave video codec and Dreamhack cards for GitHub READMEs.',
     headline: 'I build what I need, when I need it',
     intro:
-      'With Developer is an independent developer making Mac apps, iPhone apps and open-source tools, whichever the problem calls for.',
+      'I’m an independent developer, making Mac apps and open-source tools under the name With Developer.',
     contactText: 'Questions, bug reports and ideas are welcome.',
   },
   ko: {
@@ -17,7 +17,7 @@ export const home = {
       'With Developer는 맥 메뉴 막대에 마이크 음량을 보여 주는 MicMeter와 오픈 소스 도구를 만듭니다. 리눅스 서버 보안 점검 도구 vmsctl, 비디오 코덱 emberwave, GitHub README용 Dreamhack 카드가 있습니다.',
     headline: '필요한 게 생기면 직접 만듭니다',
     intro:
-      'With Developer는 필요에 따라 맥 앱, 아이폰 앱, 오픈 소스 도구를 만드는 개인 개발자입니다.',
+      'With Developer는 맥 앱과 오픈 소스 도구를 만드는 개인 개발자입니다.',
     contactText: '질문, 버그 제보, 아이디어 모두 환영합니다.',
   },
 } satisfies Record<Lang, Record<string, string>>;
@@ -32,7 +32,7 @@ interface ToolText {
 }
 
 /** Tools with a site of their own, in home page and footer order. Their pictures are in the home page. */
-export const tools: { id: string; name: string; wide?: boolean; text: Record<Lang, ToolText> }[] = [
+export const tools: { id: string; name: string; text: Record<Lang, ToolText> }[] = [
   {
     id: 'vmsctl',
     name: 'vmsctl',
@@ -41,7 +41,7 @@ export const tools: { id: string; name: string; wide?: boolean; text: Record<Lan
         href: '/vmsctl/',
         kind: 'Open source · Linux security audits',
         summary:
-          'Checks a Linux server’s security settings against Korea’s KISA guide and the US DISA STIG. Every failure shows the evidence and how to fix it, and what can’t be decided is never marked as passing. A dashboard brings the results of all your servers together.',
+          'Checks a Linux server’s security settings against Korea’s KISA guide and the US DISA STIG. Every failure comes with the evidence and a fix, and anything it can’t determine is never reported as a pass. A dashboard brings the results of all your servers together.',
         more: 'More about vmsctl',
       },
       ko: {
@@ -61,7 +61,7 @@ export const tools: { id: string; name: string; wide?: boolean; text: Record<Lan
         href: '/emberwave/',
         kind: 'Open source · Video codec',
         summary:
-          'PyroWave, a video codec for streaming games over a local network, rewritten in Rust and WGSL. On an Apple M3 Max, a 4K frame encodes in 1.9 ms and decodes in 1.2 ms. Runs on Mac, Windows, Linux and iPhone, and in the browser.',
+          'A Rust and WGSL rewrite of PyroWave, a video codec for streaming games over a local network. On an Apple M3 Max, a 4K frame encodes in 1.9 ms and decodes in 1.2 ms. Runs on Mac, Windows, Linux and iPhone, and in the browser.',
         more: 'Play it in your browser',
       },
       ko: {
@@ -77,18 +77,17 @@ export const tools: { id: string; name: string; wide?: boolean; text: Record<Lan
   {
     id: 'dreamhack',
     name: 'Dreamhack Readme Stats',
-    wide: true,
     text: {
       en: {
-        href: 'https://dreamhack-readme-stats.vercel.app/',
+        href: 'https://dreamhack-readme-stats.vercel.app/#builder',
         hreflang: 'ko',
         kind: 'Open source · Web service',
         summary:
-          'Shows your wargame and CTF record on Dreamhack, a Korean hacking practice site, as cards in your GitHub README. Enter your nickname and copy the code. Not an official Dreamhack service.',
+          'Turns your wargame and CTF record from Dreamhack, a Korean hacking practice site, into cards for your GitHub README. Enter your nickname and copy the code. Not an official Dreamhack service.',
         more: 'Make your card (in Korean)',
       },
       ko: {
-        href: 'https://dreamhack-readme-stats.vercel.app/',
+        href: 'https://dreamhack-readme-stats.vercel.app/#builder',
         kind: '오픈 소스 · 웹 서비스',
         summary:
           'Dreamhack 워게임과 CTF 기록을 GitHub README에 카드로 보여 줍니다. 닉네임을 입력하면 README에 붙여 넣을 코드를 만들어 줍니다. Dreamhack 공식 서비스는 아닙니다.',
