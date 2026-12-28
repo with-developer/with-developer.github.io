@@ -1,0 +1,196 @@
+---
+import Base from '../../layouts/Base.astro';
+import Wavelet from '../../components/Wavelet.astro';
+import { apps } from '../../apps';
+import { home, tools } from '../../home';
+import { graph, organization, website, webPage } from '../../lib/schema';
+import { SITE, langParam, langs, localPath, ui, type Lang } from '../../site';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: langParam(lang) }, props: { lang } }));
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang];
+const u = ui[lang];
+const vmsctl = tools.vmsctl[lang];
+const emberwave = tools.emberwave[lang];
+const at = localPath(lang, '/');
+---
+
+<Base
+  lang={lang}
+  path="/"
+  title={t.title}
+  description={t.description}
+  nav={[
+    { label: u.products, href: `${at}#products` },
+    { label: u.contact, href: `${at}#contact` },
+  ]}
+  footer={apps.flatMap(({ name, slug }) => [
+    { label: name, href: localPath(lang, `/${slug}/`) },
+    { label: `${name} ${u.support}`, href: localPath(lang, `/${slug}/support/`) },
+  ])}
+  schema={graph(organization(), website(), webPage(lang, '/', t.title, t.description, { about: { '@id': `${SITE.url}/#org` } }))}
+>
+  <div class="wrap intro">
+    <h1>{t.headline}</h1>
+    <p>{t.intro}</p>
+  </div>
+
+  <section class="wrap products" id="products" aria-label={u.products}>
+    {
+      apps.map(({ name, slug, text, Card }) => (
+        <a class="product app night" href={localPath(lang, `/${slug}/`)}>
+          <div class="words">
+            <h2>{name}</h2>
+            <p class="kind">{text[lang].kind} · Mac App Store</p>
+            <p>{text[lang].summary}</p>
+            <span class="more">{text[lang].more}</span>
+          </div>
+          <Card />
+        </a>
+      ))
+    }
+    <a class="product vmsctl" href={vmsctl.href}>
+      <div class="words">
+        <h2>vmsctl</h2>
+        <p class="kind">{vmsctl.kind}</p>
+        <p>{vmsctl.summary}</p>
+        <span class="more">{vmsctl.more}</span>
+      </div>
+      <pre aria-hidden="true"><b>✗ FAIL</b>  U-01  Restrict direct remote root login
+  "yes" (explicit); expected one of [no]
+  /etc/ssh/sshd_config:33
+<b>✗ FAIL</b>  U-52  Telnet is off
+  telnet (inetd, /usr/sbin/telnetd) at /etc/inetd.conf:42
+
+67 controls: <b>10 FAIL</b>, 11 MANUAL, <i>29 PASS</i></pre>
+    </a>
+    <a class="product emberwave" href={emberwave.href} hreflang={lang === 'ko' ? 'en' : undefined}>
+      <div class="words">
+        <h2>emberwave</h2>
+        <p class="kind">{emberwave.kind}</p>
+        <p>{emberwave.summary}</p>
+        <span class="more">{emberwave.more}</span>
+      </div>
+      <Wavelet />
+    </a>
+  </section>
+
+  <section class="wrap section contact" id="contact">
+    <h2>{u.contact}</h2>
+    <p>{t.contactText}</p>
+    <p class="links">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={SITE.github}>github.com/with-developer</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 56px);
+  }
+  .intro p {
+    max-width: 38em;
+    margin: 20px 0 0;
+    color: var(--ink-2);
+    font-size: 1.2rem;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .product {
+    display: grid;
+    overflow: hidden;
+    border-radius: 24px;
+    text-decoration: none;
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(24px, 3vw, 40px);
+  }
+  .words p {
+    max-width: 34em;
+  }
+  h2 {
+    margin: 0;
+  }
+  .kind {
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    opacity: 0.8;
+  }
+  .more {
+    margin-top: auto;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .product:hover .more {
+    text-decoration-thickness: 2px;
+  }
+  .app {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: 320px;
+  }
+  .app :global(.card-picture) {
+    padding-top: 44px;
+    padding-right: 44px;
+  }
+  .vmsctl {
+    grid-template-rows: 1fr auto;
+    background: light-dark(#e4edfb, #17263f);
+    color: light-dark(#10213d, #e6eefb);
+  }
+  .vmsctl pre {
+    margin: 0 0 0 clamp(24px, 3vw, 40px);
+    padding: 22px 0 26px 24px;
+    border-radius: 14px 0 0 0;
+    background: #0d1626;
+    color: #c9d6ea;
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre;
+    overflow: hidden;
+  }
+  pre b {
+    color: #ff8a80;
+  }
+  pre i {
+    color: #6fdc8c;
+    font-style: normal;
+  }
+  .emberwave {
+    grid-template-rows: 1fr auto;
+    background: #1d100b;
+    color: #ffe9dd;
+  }
+  .contact h2 {
+    margin-bottom: 0.4em;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  @media (max-width: 800px) {
+    .products {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .app {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 190px;
+    }
+    .app :global(.card-picture) {
+      padding: 0 24px 0 0;
+    }
+  }
+</style>
