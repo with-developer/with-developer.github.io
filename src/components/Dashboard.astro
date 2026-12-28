@@ -23,18 +23,20 @@ const [light, dark] = await Promise.all(
 </picture>
 
 <style>
+  /* On a card too narrow for a readable picture, the picture runs off the card's right edge. */
   .dashboard {
+    --side: clamp(24px, 3vw, 40px);
     display: block;
-    height: 300px;
-    margin-inline: clamp(24px, 3vw, 40px);
+    height: 275px;
+    margin-left: var(--side);
+    margin-right: clamp(0px, 100% - 420px - var(--side), var(--side));
     border-radius: 14px 14px 0 0;
     box-shadow: 0 10px 40px rgb(16 33 61 / 0.18);
     overflow: hidden;
   }
-  /* On a narrow card the picture keeps a readable size and shows its left part. */
   img {
     display: block;
-    width: max(100%, 440px);
+    width: max(100%, 420px);
     max-width: none;
     height: auto;
   }

@@ -13,4 +13,10 @@ import Mac from './Mac.astro';
   .card-picture :global(.mac) {
     height: 100%;
   }
+  @media (max-width: 800px) {
+    .card-picture {
+      --fade: 0%;
+      font-size: min(5.3vw, 26px);
+    }
+  }
 </style>
