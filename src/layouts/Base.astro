@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { SITE, absolute, langs, localPath, ui, type Lang } from '../site';
+
+interface Props {
+  lang: Lang;
+  /** English path of the page, such as "/micmeter/". Leave out for the 404 page. */
+  path?: string;
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogAlt?: string;
+  schema?: object;
+  /** Links in the header, next to the site name. */
+  nav?: { label: string; href: string; current?: boolean }[];
+  /** Links in the footer, next to the shared ones. */
+  footer?: { label: string; href: string }[];
+}
+
+const { lang, path, title, description, schema, nav = [], footer = [] } = Astro.props;
+const { ogImage = lang === 'ko' ? '/assets/img/og-home-ko.png' : '/assets/img/og-home.png', ogAlt = SITE.name } = Astro.props;
+const t = ui[lang];
+const other = langs.find((l) => l !== lang)!;
+const url = path && absolute(localPath(lang, path));
+const otherHome = localPath(other, path ?? '/');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      url ? (
+        <>
+          <meta name="robots" content="max-image-preview:large" />
+          <link rel="canonical" href={url} />
+          {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(localPath(l, path!))} />)}
+          <link rel="alternate" hreflang="x-default" href={absolute(path!)} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    {Object.entries(SITE.verification).map(([name, content]) => <meta name={name} content={content} />)}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={absolute(ogImage)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={ui[other].ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header wrap">
+      <a class="brand" href={localPath(lang, '/')}>
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"
+          ><rect width="32" height="32" rx="8"></rect><polyline points="7,10 11.4,22.5 16,12.8 20.6,22.5 25,10"></polyline></svg
+        >With Developer</a
+      >
+      <nav aria-label={t.siteNav}>
+        {nav.map(({ label, href, current }) => <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>)}
+        <a class="lang" href={otherHome} hreflang={other} lang={other}>{other === 'ko' ? '한국어' : 'English'}</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
+        <nav aria-label={t.footerNav}>
+          <a href={localPath(lang, '/')}>{t.home}</a>
+          {footer.map(({ label, href }) => <a href={href}>{label}</a>)}
+          <a href={SITE.github}>GitHub</a>
+          <a href={`mailto:${SITE.email}`}>{t.email}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+---
+import type { Lang } from '../../site';
+import Mac from './Mac.astro';
+
+/** The menu bar with MicMeter's menu open. Its first item works, as in the app. */
+interface Props {
+  lang: Lang;
+}
+const words = {
+  en: {
+    mic: 'USB Mic',
+    mute: 'Mute Microphone',
+    unmute: 'Unmute Microphone',
+    list: 'Show Level For',
+    system: 'System Default',
+    others: ['MacBook Pro Microphone', 'AirPods'],
+    settings: 'Settings…',
+    quit: 'Quit MicMeter',
+    hint: 'Try it: click Mute Microphone. This is a demo, so your own mic isn’t used.',
+  },
+  ko: {
+    mic: 'USB 마이크',
+    mute: '마이크 끄기',
+    unmute: '마이크 켜기',
+    list: '음량을 볼 입력 장치',
+    system: '시스템 기본값',
+    others: ['MacBook Pro 마이크', 'AirPods'],
+    settings: '설정…',
+    quit: 'MicMeter 종료',
+    hint: '‘마이크 끄기’를 눌러 보세요. 화면 예시라서 실제 마이크는 쓰지 않습니다.',
+  },
+};
+const t = words[Astro.props.lang];
+---
+
+<div class="demo" data-demo>
+  <Mac switchable>
+    <div class="menu">
+      <button type="button"
+        ><span><span class="on">{t.mute}</span><span class="off">{t.unmute}</span> ({t.mic})</span><kbd>⌃⌥⌘M</kbd></button
+      >
+      <div aria-hidden="true">
+        <hr />
+        <p class="label">{t.list}</p>
+        <p class="picked">{t.system} ({t.mic})</p>
+        <hr />
+        <p>{t.mic}</p>
+        {t.others.map((name) => <p>{name}</p>)}
+        <hr />
+        <p>{t.settings}<kbd>⌘,</kbd></p>
+        <p>{t.quit}<kbd>⌘Q</kbd></p>
+      </div>
+    </div>
+    <p class="hint">{t.hint}</p>
+  </Mac>
+</div>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const toggle = () => demo.toggleAttribute('data-muted');
+    demo.querySelector('button')!.addEventListener('click', toggle);
+    // The app's own shortcut works here too, unless MicMeter is running and takes it first.
+    addEventListener('keydown', (e) => {
+      if (e.code === 'KeyM' && e.ctrlKey && e.altKey && e.metaKey && !e.repeat) {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  }
+</script>
+
+<style>
+  .demo {
+    height: 100%;
+    font-size: 15px;
+  }
+  .demo :global(.mac) {
+    height: 100%;
+  }
+  .menu {
+    width: min(26em, 100% - 24px);
+    margin: 6px 12px 0 auto;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgb(68 72 84 / 94%);
+    box-shadow: 0 12px 36px rgb(20 24 40 / 30%), inset 0 0 0 0.5px rgb(255 255 255 / 25%);
+    color: #f4f5f7;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .menu p,
+  .menu button {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    width: 100%;
+    margin: 0;
+    padding: 5px 10px 5px 26px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    white-space: nowrap;
+  }
+  .menu button {
+    padding-block: 7px;
+    background: var(--blue);
+    cursor: pointer;
+  }
+  .menu button:hover {
+    background: var(--blue-strong);
+  }
+  .menu button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+  }
+  .menu kbd {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    opacity: 0.9;
+  }
+  .menu hr {
+    margin: 5px 10px 5px 26px;
+    border: 0;
+    border-top: 1px solid rgb(255 255 255 / 20%);
+  }
+  .menu .label {
+    padding-bottom: 1px;
+    color: #c3c7d1;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .menu .picked {
+    position: relative;
+  }
+  .picked::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    width: 5px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(40deg);
+  }
+  .off,
+  [data-muted] .on {
+    display: none;
+  }
+  [data-muted] .off {
+    display: inline;
+  }
+  @media (max-width: 860px) {
+    .demo {
+      --fade: 0%;
+      margin-left: calc(50% - 50vw);
+    }
+    .menu {
+      font-size: 13px;
+    }
+    .menu p,
+    .menu button {
+      gap: 0.5em;
+    }
+  }
+  .hint {
+    width: min(26em, 100% - 24px);
+    margin: 14px 12px 20px auto;
+    color: #2b2e38;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+</style>

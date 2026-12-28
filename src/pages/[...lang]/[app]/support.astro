@@ -1,0 +1,76 @@
+---
+import AppPage from '../../../layouts/AppPage.astro';
+import Faq from '../../../components/Faq.astro';
+import { apps } from '../../../apps';
+import type { App } from '../../../apps/types';
+import { appId, breadcrumbs, faqPage, graph, organization, webPage } from '../../../lib/schema';
+import { SITE, langParam, langs, localPath, ui, type Lang } from '../../../site';
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => apps.map((app) => ({ params: { lang: langParam(lang), app: app.slug }, props: { lang, app } })));
+
+const { lang, app } = Astro.props as { lang: Lang; app: App };
+const t = app.text[lang].support;
+const u = ui[lang];
+const path = `/${app.slug}/support/`;
+---
+
+<AppPage
+  app={app}
+  lang={lang}
+  page="support/"
+  title={t.title}
+  description={t.description}
+  schema={graph(
+    webPage(lang, path, t.title, t.description, { about: appId(app) }),
+    organization(),
+    breadcrumbs(lang, [app.name, `/${app.slug}/`], [u.support, path]),
+    faqPage(lang, path, t.faq),
+  )}
+>
+  <div class="wrap doc">
+    <h1>{t.heading}</h1>
+    <p class="lead">{t.intro}</p>
+    <dl class="ways">
+      <div>
+        <dt>{u.email}</dt>
+        <dd><a href={`mailto:${SITE.email}?subject=${app.name}`}>{SITE.email}</a></dd>
+      </div>
+      <div>
+        <dt>GitHub</dt>
+        <dd><a href={`${app.repo}/issues`}>{t.issues}</a></dd>
+      </div>
+    </dl>
+
+    <h2>{u.faq}</h2>
+    <Faq items={t.faq} />
+
+    <h2>{t.includeTitle}</h2>
+    <ul>{t.include.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>{u.privacy}</h2>
+    <p>{t.privacy} <a href={localPath(lang, `/${app.slug}/privacy/`)}>{u.privacy}</a></p>
+  </div>
+</AppPage>
+
+<style>
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    margin: 28px 0 0;
+  }
+  .ways div {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--soft);
+  }
+  .ways dt {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .ways dd {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>

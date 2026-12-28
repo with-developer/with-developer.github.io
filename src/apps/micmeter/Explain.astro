@@ -1,0 +1,179 @@
+---
+import type { Lang } from '../../site';
+import Bar from './Bar.astro';
+
+/** What the menu bar icon and the gauge colors mean. The limits are those the app draws. */
+interface Props {
+  lang: Lang;
+}
+const words = {
+  en: {
+    title: 'What you see in the menu bar',
+    states: [
+      { state: 'live', name: 'Speaking', text: 'The gauge moves with your voice. The thin mark that lingers is your most recent peak.' },
+      { state: 'muted', name: 'Muted', text: 'A red crossed-out mic takes the gauge’s place for as long as the mic is muted.' },
+      { state: 'idle', name: 'Not listening', text: 'A plain mic means no device is being read, for example while AirPods are the default input.' },
+    ],
+    scale: 'What the gauge colors mean',
+    intro:
+      'The gauge runs from −60 to 0 dBFS. 0 dBFS is the loudest value digital audio can hold, so sound that reaches it can distort.',
+    zones: [
+      { name: 'Green', range: 'up to −20 dBFS', text: 'Sound is coming in, with plenty of room to spare.' },
+      { name: 'Yellow', range: '−20 to −9 dBFS', text: 'It’s getting loud, with some room left.' },
+      { name: 'Red', range: 'above −9 dBFS', text: 'Close to the limit. If you keep landing here, move back a little or lower the input volume.' },
+    ],
+  },
+  ko: {
+    title: '메뉴 막대만 봐도 알 수 있습니다',
+    states: [
+      { state: 'live', name: '말할 때', text: '목소리에 맞춰 게이지가 움직입니다. 잠깐 남는 가는 선은 방금 전 가장 컸던 소리입니다.' },
+      { state: 'muted', name: '껐을 때', text: '마이크가 꺼져 있는 동안 게이지 자리에 사선이 그어진 빨간 마이크가 보입니다.' },
+      { state: 'idle', name: '듣고 있지 않을 때', text: '사선 없는 마이크는 읽고 있는 장치가 없다는 뜻입니다. AirPods가 기본 입력일 때 이렇게 보입니다.' },
+    ],
+    scale: '게이지 색의 뜻',
+    intro:
+      '게이지는 −60 dBFS에서 시작해 0 dBFS에서 끝납니다. 0 dBFS는 디지털 소리가 담을 수 있는 가장 큰 값이라, 여기에 닿으면 소리가 찢어질 수 있습니다.',
+    zones: [
+      { name: '초록', range: '−20 dBFS까지', text: '소리가 들어오고 있고, 여유가 충분합니다.' },
+      { name: '노랑', range: '−20에서 −9 dBFS', text: '소리가 커졌습니다. 아직 여유는 조금 있습니다.' },
+      { name: '빨강', range: '−9 dBFS부터', text: '한계에 가깝습니다. 계속 여기까지 닿으면 마이크에서 조금 떨어지거나 입력 음량을 줄이세요.' },
+    ],
+  },
+} as const;
+const t = words[Astro.props.lang];
+/** Position of a level on the gauge, in percent. */
+const at = (db: number) => ((db + 60) / 60) * 100;
+---
+
+<section class="wrap section">
+  <h2>{t.title}</h2>
+  <ul class="states">
+    {
+      t.states.map(({ state, name, text }) => (
+        <li>
+          <Bar state={state} clock={false} />
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="scale">
+    <h3>{t.scale}</h3>
+    <p>{t.intro}</p>
+    <div class="ruler" aria-hidden="true">
+      {[-60, -20, -9, 0].map((db) => <span style={`left:${at(db)}%`}>{db === -60 ? '−60 dBFS' : db ? `−${-db}` : '0'}</span>)}
+    </div>
+    <dl>
+      {
+        t.zones.map(({ name, range, text }, i) => (
+          <div class={['green', 'yellow', 'red'][i]}>
+            <dt>
+              {name} <span>{range}</span>
+            </dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .states {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .states :global(.bar) {
+    justify-content: space-between;
+    height: 96px;
+    margin-bottom: 18px;
+    padding-inline: 24px;
+    border-radius: 18px;
+    font-size: 31px;
+  }
+  .states :global(.sys) {
+    opacity: 0.55;
+  }
+  .states :global(.slot) {
+    margin-inline-end: auto;
+    justify-items: start;
+  }
+  .states p,
+  .scale > p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .scale {
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+  .scale > p {
+    max-width: 44em;
+  }
+  .ruler {
+    position: relative;
+    height: 64px;
+    margin: 24px 0 28px;
+    border-bottom: 34px solid transparent;
+    border-radius: 6px;
+    background: var(--zones) padding-box;
+    background-clip: padding-box;
+  }
+  .ruler span {
+    position: absolute;
+    top: 38px;
+    transform: translateX(-50%);
+    color: var(--ink-2);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ruler span:first-child {
+    transform: none;
+  }
+  .ruler span:last-child {
+    transform: translateX(-100%);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 20px 28px;
+    margin: 0;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dt::before {
+    content: '';
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-inline-end: 0.5em;
+    border-radius: 3px;
+    background: var(--c);
+  }
+  dt span {
+    margin-inline-start: 0.35em;
+    color: var(--ink-2);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  dd {
+    margin: 4px 0 0;
+    color: var(--ink-2);
+  }
+  .green {
+    --c: var(--green);
+  }
+  .yellow {
+    --c: var(--yellow);
+  }
+  .red {
+    --c: var(--red);
+  }
+</style>

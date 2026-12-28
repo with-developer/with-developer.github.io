@@ -1,0 +1,16 @@
+---
+import Mac from './Mac.astro';
+---
+
+<div class="card-picture"><Mac /></div>
+
+<style>
+  .card-picture {
+    --fade: 14%;
+    height: 100%;
+    font-size: clamp(22px, 3.2vw, 38px);
+  }
+  .card-picture :global(.mac) {
+    height: 100%;
+  }
+</style>
