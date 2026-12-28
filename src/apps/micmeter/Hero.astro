@@ -17,6 +17,7 @@ const words = {
     settings: 'Settings…',
     quit: 'Quit MicMeter',
     hint: 'Try it: click Mute Microphone. This is a demo, so your own mic isn’t used.',
+    muted: 'Muted. A red mic takes the gauge’s place. Click again to unmute.',
   },
   ko: {
     mic: 'USB 마이크',
@@ -28,6 +29,7 @@ const words = {
     settings: '설정…',
     quit: 'MicMeter 종료',
     hint: '‘마이크 끄기’를 눌러 보세요. 화면 예시라서 실제 마이크는 쓰지 않습니다.',
+    muted: '마이크가 꺼져서 게이지 자리에 빨간 마이크가 보입니다. 다시 누르면 켜집니다.',
   },
 };
 const t = words[Astro.props.lang];
@@ -51,7 +53,7 @@ const t = words[Astro.props.lang];
         <p>{t.quit}<kbd>⌘Q</kbd></p>
       </div>
     </div>
-    <p class="hint">{t.hint}</p>
+    <p class="hint" role="status"><span class="on">{t.hint}</span><span class="off">{t.muted}</span></p>
   </Mac>
 </div>
 
@@ -71,6 +73,8 @@ const t = words[Astro.props.lang];
 
 <style>
   .demo {
+    /* The fade ends before the menu, which takes the right 391px. */
+    --fade: clamp(0px, 100% - 391px, 30%);
     height: 100%;
     font-size: 15px;
   }
@@ -168,6 +172,18 @@ const t = words[Astro.props.lang];
     .menu p,
     .menu button {
       gap: 0.5em;
+    }
+  }
+  @media (max-width: 340px) {
+    .menu button kbd,
+    .demo :global(.clock) {
+      display: none;
+    }
+  }
+  @media (pointer: coarse) {
+    .menu button {
+      align-items: center;
+      min-height: 44px;
     }
   }
   .hint {

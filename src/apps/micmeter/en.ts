@@ -25,7 +25,7 @@ export const en: AppText = {
         },
         {
           name: 'Leaves your AirPods alone',
-          text: 'Opening a Bluetooth mic switches earbuds like AirPods to a lower-quality call mode. So when Bluetooth earbuds are the default input, MicMeter doesn’t open them until you ask it to.',
+          text: 'Opening a Bluetooth mic switches earbuds like AirPods to a lower-quality call mode. So when Bluetooth earbuds are the default input, MicMeter shows a mic icon instead of the gauge until you ask it to open them. The mute shortcut still works.',
         },
         {
           name: 'Ignores a noisy room',
@@ -38,7 +38,7 @@ export const en: AppText = {
       items: [
         {
           name: 'One shortcut, from any app',
-          text: 'Press <kbd>⌃⌥⌘M</kbd> to mute the mic, and again to unmute it. MicMeter mutes the mic itself, so every app hears silence. Change the shortcut or the device to mute in Settings.',
+          text: 'Press <kbd>⌃⌥⌘M</kbd> (Control-Option-Command-M) to mute the mic, and again to unmute it. MicMeter mutes the mic itself, so every app hears silence. Change the shortcut or the device to mute in Settings.',
         },
         {
           name: 'Stays muted when the mic changes',
@@ -55,15 +55,15 @@ export const en: AppText = {
       ],
     },
     {
-      title: 'Stay out of the way',
+      title: 'Stays out of your way',
       items: [
         {
           name: 'Collects nothing',
-          text: 'There is no network code. Sound is only measured for its level, on your Mac, and is never recorded, saved or sent. No accounts, no analytics, no tracking.',
+          text: 'MicMeter never connects to the internet. Sound is only measured for its level, on your Mac, and is never recorded, saved or sent. No accounts, no analytics, no tracking.',
         },
         {
           name: 'Lives in the menu bar',
-          text: 'No Dock icon and no window to manage. Turn on “Open at Login”, and the gauge is there whenever you start your Mac.',
+          text: 'No Dock icon and no window to manage. Turn on “Open at Login”, and MicMeter starts with your Mac.',
         },
         {
           name: 'Speaks 16 languages',
@@ -76,7 +76,7 @@ export const en: AppText = {
     title: 'When it helps',
     items: [
       { name: 'Before a call or a recording', text: 'Check that the mic you expect is really picking you up, before you join.' },
-      { name: 'When the wrong mic is on', text: 'Notice right away when your Mac has switched to the built-in mic or another input.' },
+      { name: 'When the wrong mic is on', text: 'Hold the pointer over the gauge to see which mic it’s measuring.' },
       { name: 'When you need to mute fast', text: 'Skip hunting for the call window. Press the shortcut, and the red icon tells you you’re muted.' },
       { name: 'Streaming, podcasts and voice-over', text: 'Keep an eye on your level, so you’re not too quiet and not peaking in the red.' },
     ],
@@ -96,8 +96,12 @@ export const en: AppText = {
   },
   faq: [
     {
+      q: 'Does it work with Zoom, Teams and Google Meet?',
+      a: 'Yes. MicMeter mutes the microphone itself in macOS, so every app using that mic hears silence. Just check that the mic picked in the meeting app is the one MicMeter mutes. The meeting app’s own mute button works separately: if you muted yourself there too, unmute there as well.',
+    },
+    {
       q: 'Does MicMeter record or upload my audio?',
-      a: 'No. MicMeter reads the incoming signal only to measure its peak level, in memory, to draw the gauge. Audio is never recorded, saved or sent anywhere, and the app has no network code at all. The <a href="/micmeter/privacy/">privacy policy</a> has the details.',
+      a: 'No. MicMeter reads the incoming signal only to measure its peak level, in memory, to draw the gauge. Audio is never recorded, saved or sent anywhere, and the app never connects to the internet. The <a href="/micmeter/privacy/">privacy policy</a> has the details.',
     },
     {
       q: 'How much does MicMeter cost? Is it a subscription?',
@@ -105,15 +109,15 @@ export const en: AppText = {
     },
     {
       q: 'Why does MicMeter ask for microphone access?',
-      a: 'macOS asks for permission before any app can read a microphone signal, even just to measure its level. If you said no, choose “Allow Microphone Access…” in the MicMeter menu to open System Settings.',
+      a: 'macOS asks for permission before any app can read a microphone signal, even just to measure its level. MicMeter asks for nothing else, not even Accessibility access. If you said no, choose “Allow Microphone Access…” in the MicMeter menu to open System Settings.',
     },
     {
       q: 'Why is there no gauge when I use AirPods?',
-      a: 'Opening a Bluetooth microphone switches earbuds like AirPods to a lower-quality call mode, which can make music sound worse. So when Bluetooth earbuds are the default input, MicMeter shows a mic icon instead of opening them. To see their level anyway, pick them in the MicMeter menu, or turn on “Show level for Bluetooth earbuds” in Settings.',
+      a: 'Opening a Bluetooth microphone switches earbuds like AirPods to a lower-quality call mode, which can make music sound worse. So when Bluetooth earbuds are the default input, MicMeter shows a mic icon instead of opening them. The mute shortcut works without the gauge. To see their level too, pick them in the MicMeter menu, or turn on “Show level for Bluetooth earbuds” in Settings.',
     },
     {
       q: 'Which microphone does the shortcut mute?',
-      a: 'By default, the device whose level is shown. You can choose a different one under “Device to mute” in Settings. MicMeter turns on that device’s own input mute in macOS, so every app using it hears silence until you unmute.',
+      a: 'By default, the device you picked in the menu, or your Mac’s default input if you haven’t picked one. That includes AirPods, even while no gauge is shown. You can choose a different one under “Device to mute” in Settings. MicMeter turns on that device’s own input mute in macOS, so every app using it hears silence until you unmute.',
     },
     {
       q: 'What happens if I connect earbuds while muted?',
@@ -139,8 +143,8 @@ export const en: AppText = {
       ['Price', '$0.49 (US Mac App Store)'],
       ['macOS', 'macOS 14 Sonoma or later'],
       ['Mac', 'Apple silicon or Intel'],
-      ['Permission', 'Microphone access, asked for on first launch'],
-      ['Source code', 'MIT license'],
+      ['Permission', 'Microphone access only, asked for on first launch'],
+      ['Source code', '<a href="https://github.com/with-developer/MicMeter">MIT license</a>'],
     ],
     build: 'Have Xcode? You can also build it from source',
   },
@@ -160,12 +164,16 @@ export const en: AppText = {
     ],
     faq: [
       {
+        q: 'There’s no gauge while I use AirPods',
+        a: 'Nothing is broken. Opening a Bluetooth mic switches the earbuds to a lower-quality call mode, so MicMeter shows a mic icon instead of the gauge. The mute shortcut still works. To see their level, pick the earbuds in the MicMeter menu, or turn on “Show level for Bluetooth earbuds” in Settings. This switches them to call mode, which can lower music quality.',
+      },
+      {
         q: 'I can’t find the gauge in the menu bar',
         a: 'Open MicMeter again, and it shows you where the gauge is. If you still don’t see it, the menu bar may be full: quit a few other menu bar apps.',
       },
       {
         q: 'The menu bar shows a mic icon instead of the gauge',
-        a: 'MicMeter isn’t reading any device. Hold the pointer over the icon to see why: microphone access is needed, the default input is Bluetooth earbuds, or no input device was found.',
+        a: 'MicMeter isn’t measuring a level right now. Hold the pointer over the icon to see why. If microphone access is needed, choose “Allow Microphone Access…” in the MicMeter menu. If no input device was found, check that your mic is connected. You also see this icon while Bluetooth earbuds are the default input.',
       },
       {
         q: 'The menu bar shows a red crossed-out mic',
@@ -174,10 +182,6 @@ export const en: AppText = {
       {
         q: 'How do I allow microphone access?',
         a: 'Choose “Allow Microphone Access…” in the MicMeter menu, or open System Settings › Privacy &amp; Security › Microphone and turn on MicMeter.',
-      },
-      {
-        q: 'How do I see the level of my AirPods or other Bluetooth earbuds?',
-        a: 'Pick them in the MicMeter menu, or turn on “Show level for Bluetooth earbuds” in Settings. This switches the earbuds to call mode, which can lower music quality.',
       },
       {
         q: 'The gauge moves when I’m not speaking',
@@ -200,7 +204,7 @@ export const en: AppText = {
         a: 'Click the gauge and choose “Quit MicMeter”. To remove it, turn off “Open at Login” in Settings first, quit MicMeter, then move it from Applications to the Trash. Its settings stay on your Mac in <code>~/Library/Containers/com.withdeveloper.MicMeter/</code>: to remove them too, delete that folder (in Finder, choose Go › Go to Folder… and paste the path). If you built MicMeter from source, its settings may be in <code>~/Library/Preferences/</code> instead.',
       },
     ],
-    privacy: 'MicMeter collects no data and has no network code.',
+    privacy: 'MicMeter collects no data and never connects to the internet.',
   },
   privacy: {
     title: 'MicMeter Privacy Policy',
