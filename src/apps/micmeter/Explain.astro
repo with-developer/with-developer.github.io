@@ -12,11 +12,11 @@ const words = {
     states: [
       { state: 'live', name: 'Speaking', text: 'The gauge moves with your voice. The thin mark that lingers is your most recent peak.' },
       { state: 'muted', name: 'Muted', text: 'A red crossed-out mic takes the gauge’s place for as long as the mic is muted.' },
-      { state: 'idle', name: 'Not listening', text: 'A plain mic means no device is being read, for example while AirPods are the default input.' },
+      { state: 'idle', name: 'Not measuring', text: 'A plain mic means no level is being measured, for example while AirPods are the default input. The mute shortcut still works.' },
     ],
     scale: 'What the gauge colors mean',
     intro:
-      'The gauge runs from −60 to 0 dBFS. 0 dBFS is the loudest value digital audio can hold, so sound that reaches it can distort.',
+      'Between green and yellow while you speak is about right. If you keep reaching red, your sound may distort. The scale runs from −60\u00a0dBFS to 0\u00a0dBFS, the loudest value digital audio can hold.',
     zones: [
       { name: 'Green', range: 'up to −20 dBFS', text: 'Sound is coming in, with plenty of room to spare.' },
       { name: 'Yellow', range: '−20 to −9 dBFS', text: 'It’s getting loud, with some room left.' },
@@ -28,11 +28,11 @@ const words = {
     states: [
       { state: 'live', name: '말할 때', text: '목소리에 맞춰 게이지가 움직입니다. 잠깐 남는 가는 선은 방금 전 가장 컸던 소리입니다.' },
       { state: 'muted', name: '껐을 때', text: '마이크가 꺼져 있는 동안 게이지 자리에 사선이 그어진 빨간 마이크가 보입니다.' },
-      { state: 'idle', name: '듣고 있지 않을 때', text: '사선 없는 마이크는 읽고 있는 장치가 없다는 뜻입니다. AirPods가 기본 입력일 때 이렇게 보입니다.' },
+      { state: 'idle', name: '음량을 재지 않을 때', text: 'AirPods가 기본 입력일 때처럼 음량을 재지 않는 동안에는 사선 없는 마이크가 보입니다. 이때도 단축키로 끌 수 있습니다.' },
     ],
     scale: '게이지 색의 뜻',
     intro:
-      '게이지는 −60 dBFS에서 시작해 0 dBFS에서 끝납니다. 0 dBFS는 디지털 소리가 담을 수 있는 가장 큰 값이라, 여기에 닿으면 소리가 찢어질 수 있습니다.',
+      '말할 때 초록과 노랑 사이에서 움직이면 알맞습니다. 빨강에 계속 닿으면 소리가 찢어질 수 있습니다. 눈금은 −60\u00a0dBFS부터 0\u00a0dBFS까지이고, 0\u00a0dBFS는 디지털 소리가 담을 수 있는 가장 큰 값입니다.',
     zones: [
       { name: '초록', range: '−20 dBFS까지', text: '소리가 들어오고 있고, 여유가 충분합니다.' },
       { name: '노랑', range: '−20에서 −9 dBFS', text: '소리가 커졌습니다. 아직 여유는 조금 있습니다.' },
