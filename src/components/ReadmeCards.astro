@@ -1,0 +1,42 @@
+---
+import ctf from '../assets/dreamhack/ctf-graph.svg';
+import categories from '../assets/dreamhack/most-solved.svg';
+import stats from '../assets/dreamhack/stats.svg';
+import solves from '../assets/dreamhack/solves.svg';
+
+/** A GitHub README with Dreamhack Readme Stats cards, from the example images of that repository. */
+---
+
+<div class="readme" aria-hidden="true">
+  <p>README.md</p>
+  <div>
+    {[ctf, categories, stats, solves].map(({ src }) => <img src={src} width="390" height="190" alt="" loading="lazy" />)}
+  </div>
+</div>
+
+<style>
+  .readme {
+    border-radius: 14px 14px 0 0;
+    background: #fff;
+    color: #59636e;
+    box-shadow: 0 10px 40px rgb(6 40 32 / 0.18);
+    overflow: hidden;
+  }
+  p {
+    margin: 0;
+    padding: 10px 20px;
+    border-bottom: 1px solid #d1d9e0;
+    font: 600 13px/1.5 var(--mono);
+  }
+  .readme div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    padding: 18px 20px 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
