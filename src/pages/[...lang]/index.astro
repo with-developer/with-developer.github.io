@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Dashboard from '../../components/Dashboard.astro';
 import ReadmeCards from '../../components/ReadmeCards.astro';
 import Wavelet from '../../components/Wavelet.astro';
 import { apps } from '../../apps';
@@ -12,11 +13,6 @@ export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: langP
 const { lang } = Astro.props as { lang: Lang };
 const t = home[lang];
 const u = ui[lang];
-/** Titles in the vmsctl picture, as "vmsctl scan" prints them in this language. */
-const [rootLogin, telnet] =
-  lang === 'ko'
-    ? ['원격에서 root로 직접 로그인하지 못하게 함', '텔넷 미사용']
-    : ['Restrict direct remote root login', 'Telnet is off'];
 ---
 
 <Base
@@ -54,16 +50,7 @@ const [rootLogin, telnet] =
             <p>{tool.summary}</p>
             <span class="more">{tool.more}</span>
           </div>
-          {id === 'vmsctl' && (
-            <pre aria-hidden="true"><b>✗ FAIL</b>   U-01   {rootLogin} [high]
-    "yes" (explicit); expected one of [no]
-    /etc/ssh/sshd_config:33
-<b>✗ FAIL</b>   U-52   {telnet} [medium]
-    telnet (inetd, /usr/sbin/telnetd)
-    at /etc/inetd.conf:42
-
-kisa-2026: 67 controls — <b>10 FAIL</b>, <i>29 PASS</i>, …</pre>
-          )}
+          {id === 'vmsctl' && <Dashboard lang={lang} />}
           {id === 'emberwave' && <Wavelet />}
           {id === 'dreamhack' && <ReadmeCards />}
         </a>
@@ -145,24 +132,6 @@ kisa-2026: 67 controls — <b>10 FAIL</b>, <i>29 PASS</i>, …</pre>
     grid-template-rows: 1fr auto;
     background: light-dark(#e4edfb, #17263f);
     color: light-dark(#10213d, #e6eefb);
-  }
-  .vmsctl pre {
-    margin: 0 0 0 clamp(24px, 3vw, 40px);
-    padding: 22px 0 26px 24px;
-    border-radius: 14px 0 0 0;
-    background: #0d1626;
-    color: #c9d6ea;
-    font-size: 13.5px;
-    line-height: 1.65;
-    white-space: pre;
-    overflow: hidden;
-  }
-  pre b {
-    color: #ff8a80;
-  }
-  pre i {
-    color: #6fdc8c;
-    font-style: normal;
   }
   .emberwave {
     grid-template-rows: 1fr auto;
