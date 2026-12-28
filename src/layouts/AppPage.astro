@@ -1,9 +1,9 @@
 ---
 import type { App } from '../apps/types';
-import { localPath, ui, type Lang } from '../site';
+import type { Lang } from '../site';
 import Base from './Base.astro';
 
-/** A page of one app: the header and footer link to its other pages. */
+/** A page of one app: its address and its picture for link previews. */
 interface Props {
   app: App;
   lang: Lang;
@@ -14,15 +14,6 @@ interface Props {
 }
 
 const { app, lang, page, ...rest } = Astro.props;
-const t = ui[lang];
-const link = (label: string, to: Props['page']) => ({
-  label,
-  href: localPath(lang, `/${app.slug}/${to}`),
-  current: to === page,
-});
-const product = link(app.name, '');
-const support = link(t.support, 'support/');
-const privacy = link(t.privacy, 'privacy/');
 ---
 
 <Base
@@ -31,8 +22,6 @@ const privacy = link(t.privacy, 'privacy/');
   path={`/${app.slug}/${page}`}
   ogImage={app.ogImage[lang]}
   ogAlt={app.ogAlt[lang]}
-  nav={[product, support]}
-  footer={[product, support, privacy]}
 >
   <slot />
 </Base>

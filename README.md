@@ -24,7 +24,9 @@ A push to `master` builds the site and puts it live (`.github/workflows/deploy.y
 2. Add a 1200×630 PNG per language to `public/assets/img/` for link previews.
 3. Add the app to the list in `src/apps/index.ts`.
 
-The home page, the three pages in both languages, the sitemap, the language links and the structured data follow from that.
+The home page, the footer, the three pages in both languages, the sitemap, the language links and the structured data follow from that.
+
+A tool that has a site of its own only needs an entry in `tools` in `src/home.ts`, and its colors and picture in `src/pages/[...lang]/index.astro`.
 
 ## Korean text
 
