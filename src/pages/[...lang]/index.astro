@@ -12,6 +12,11 @@ export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: langP
 const { lang } = Astro.props as { lang: Lang };
 const t = home[lang];
 const u = ui[lang];
+/** Titles in the vmsctl picture, as "vmsctl scan" prints them in this language. */
+const [rootLogin, telnet] =
+  lang === 'ko'
+    ? ['원격에서 root로 직접 로그인하지 못하게 함', '텔넷 미사용']
+    : ['Restrict direct remote root login', 'Telnet is off'];
 ---
 
 <Base
@@ -50,13 +55,14 @@ const u = ui[lang];
             <span class="more">{tool.more}</span>
           </div>
           {id === 'vmsctl' && (
-            <pre aria-hidden="true"><b>✗ FAIL</b>  U-01  Restrict direct remote root login
-  "yes" (explicit); expected one of [no]
-  /etc/ssh/sshd_config:33
-<b>✗ FAIL</b>  U-52  Telnet is off
-  telnet (inetd, /usr/sbin/telnetd) at /etc/inetd.conf:42
+            <pre aria-hidden="true"><b>✗ FAIL</b>   U-01   {rootLogin} [high]
+    "yes" (explicit); expected one of [no]
+    /etc/ssh/sshd_config:33
+<b>✗ FAIL</b>   U-52   {telnet} [medium]
+    telnet (inetd, /usr/sbin/telnetd)
+    at /etc/inetd.conf:42
 
-67 controls: <b>10 FAIL</b>, 11 MANUAL, <i>29 PASS</i></pre>
+kisa-2026: 67 controls — <b>10 FAIL</b>, <i>29 PASS</i>, …</pre>
           )}
           {id === 'emberwave' && <Wavelet />}
           {id === 'dreamhack' && <ReadmeCards />}
