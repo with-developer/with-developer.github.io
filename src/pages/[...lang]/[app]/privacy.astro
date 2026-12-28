@@ -3,7 +3,7 @@ import AppPage from '../../../layouts/AppPage.astro';
 import { apps } from '../../../apps';
 import type { App } from '../../../apps/types';
 import { appId, breadcrumbs, graph, organization, webPage } from '../../../lib/schema';
-import { langParam, langs, ui, type Lang } from '../../../site';
+import { langParam, langs, localPath, ui, type Lang } from '../../../site';
 
 export const getStaticPaths = () =>
   langs.flatMap((lang) => apps.map((app) => ({ params: { lang: langParam(lang), app: app.slug }, props: { lang, app } })));
@@ -30,6 +30,7 @@ const day = new Date(effective).toLocaleDateString(lang, { dateStyle: 'long', ti
   )}
 >
   <article class="wrap doc">
+    <p class="up"><a href={localPath(lang, `/${app.slug}/`)}>{app.name}</a></p>
     <h1>{t.heading}</h1>
     <p class="lead">{u.effective}: <time datetime={effective}>{day}</time></p>
     <Content />
