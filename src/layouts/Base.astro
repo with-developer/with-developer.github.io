@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { apps } from '../apps';
+import { tools } from '../home';
 import { SITE, absolute, langs, localPath, ui, type Lang } from '../site';
 
 interface Props {
@@ -11,18 +13,36 @@ interface Props {
   ogImage?: string;
   ogAlt?: string;
   schema?: object;
-  /** Links in the header, next to the site name. */
-  nav?: { label: string; href: string; current?: boolean }[];
-  /** Links in the footer, next to the shared ones. */
-  footer?: { label: string; href: string }[];
 }
 
-const { lang, path, title, description, schema, nav = [], footer = [] } = Astro.props;
+const { lang, path, title, description, schema } = Astro.props;
 const { ogImage = lang === 'ko' ? '/assets/img/og-home-ko.png' : '/assets/img/og-home.png', ogAlt = SITE.name } = Astro.props;
 const t = ui[lang];
 const other = langs.find((l) => l !== lang)!;
 const url = path && absolute(localPath(lang, path));
 const otherHome = localPath(other, path ?? '/');
+const at = localPath(lang, '/');
+
+/** The same on every page. A new app or tool gets its place by itself. */
+const footer: { title: string; links: { label: string; href: string; hreflang?: Lang }[] }[] = [
+  ...apps.map(({ name, slug }) => ({
+    title: name,
+    links: [
+      { label: t.overview, href: `${at}${slug}/` },
+      { label: t.support, href: `${at}${slug}/support/` },
+      { label: t.privacy, href: `${at}${slug}/privacy/` },
+    ],
+  })),
+  { title: t.openSource, links: tools.map(({ name, text }) => ({ label: name, href: text[lang].href, hreflang: text[lang].hreflang })) },
+  {
+    title: SITE.name,
+    links: [
+      { label: t.home, href: at },
+      { label: 'GitHub', href: SITE.github },
+      { label: t.email, href: `mailto:${SITE.email}` },
+    ],
+  },
+];
 ---
 
 <!doctype html>
@@ -67,26 +87,31 @@ const otherHome = localPath(other, path ?? '/');
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header wrap">
-      <a class="brand" href={localPath(lang, '/')}>
+      <a class="brand" href={at}>
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"
           ><rect width="32" height="32" rx="8"></rect><polyline points="7,10 11.4,22.5 16,12.8 20.6,22.5 25,10"></polyline></svg
         >With Developer</a
       >
       <nav aria-label={t.siteNav}>
-        {nav.map(({ label, href, current }) => <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>)}
+        <a href={`${at}#products`}>{t.products}</a>
+        <a class="to-contact" href={`${at}#contact`}>{t.contact}</a>
         <a class="lang" href={otherHome} hreflang={other} lang={other}>{other === 'ko' ? '한국어' : 'English'}</a>
       </nav>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {SITE.name}</span>
         <nav aria-label={t.footerNav}>
-          <a href={localPath(lang, '/')}>{t.home}</a>
-          {footer.map(({ label, href }) => <a href={href}>{label}</a>)}
-          <a href={SITE.github}>GitHub</a>
-          <a href={`mailto:${SITE.email}`}>{t.email}</a>
+          {
+            footer.map(({ title, links }) => (
+              <div>
+                <p>{title}</p>
+                <ul>{links.map(({ label, href, hreflang }) => <li><a href={href} hreflang={hreflang}>{label}</a></li>)}</ul>
+              </div>
+            ))
+          }
         </nav>
+        <p class="copyright">© {new Date().getFullYear()} {SITE.name}</p>
       </div>
     </footer>
   </body>
