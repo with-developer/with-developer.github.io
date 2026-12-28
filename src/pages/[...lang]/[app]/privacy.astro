@@ -1,0 +1,37 @@
+---
+import AppPage from '../../../layouts/AppPage.astro';
+import { apps } from '../../../apps';
+import type { App } from '../../../apps/types';
+import { appId, breadcrumbs, graph, organization, webPage } from '../../../lib/schema';
+import { langParam, langs, ui, type Lang } from '../../../site';
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => apps.map((app) => ({ params: { lang: langParam(lang), app: app.slug }, props: { lang, app } })));
+
+const { lang, app } = Astro.props as { lang: Lang; app: App };
+const t = app.text[lang].privacy;
+const u = ui[lang];
+const { Content, frontmatter } = app.policy[lang];
+const effective: string = frontmatter.effective;
+const path = `/${app.slug}/privacy/`;
+const day = new Date(effective).toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<AppPage
+  app={app}
+  lang={lang}
+  page="privacy/"
+  title={t.title}
+  description={t.description}
+  schema={graph(
+    webPage(lang, path, t.title, t.description, { about: appId(app), dateModified: effective }),
+    organization(),
+    breadcrumbs(lang, [app.name, `/${app.slug}/`], [u.privacy, path]),
+  )}
+>
+  <article class="wrap doc">
+    <h1>{t.heading}</h1>
+    <p class="lead">{u.effective}: <time datetime={effective}>{day}</time></p>
+    <Content />
+  </article>
+</AppPage>

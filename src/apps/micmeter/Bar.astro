@@ -1,0 +1,125 @@
+---
+/**
+ * The right end of a Mac menu bar with MicMeter in it, drawn at any size (font-size sets the scale).
+ * "live": the gauge moves (see gauge.ts). "muted": the red icon. "idle": the plain icon.
+ */
+interface Props {
+  state?: 'live' | 'muted' | 'idle';
+  /** Also draw the red icon, hidden until an ancestor has data-muted. */
+  switchable?: boolean;
+  clock?: boolean;
+}
+const { state = 'live', switchable = false, clock = true } = Astro.props;
+---
+
+<div class="bar" aria-hidden="true">
+  <span class="slot">
+    {state === 'live' && <span class="gauge" data-gauge><i /><b /></span>}
+    {
+      (state === 'muted' || switchable) && (
+        <svg class:list={['mic', 'red', { swap: switchable }]} viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M12 2a3.6 3.6 0 0 0-3.6 3.6v1L15.6 13.8V5.6A3.6 3.6 0 0 0 12 2ZM8.4 9.2v2.4a3.6 3.6 0 0 0 5.3 3.2Z" />
+          <path d="M5.5 10.5v1a6.5 6.5 0 0 0 9.6 5.7M18.5 10.5v1c0 1-.2 1.9-.6 2.7M12 18v3.5M8.5 21.5h7M4 3l16.5 16.5" />
+        </svg>
+      )
+    }
+    {
+      state === 'idle' && (
+        <svg class="mic" viewBox="0 0 24 24">
+          <rect x="8.4" y="2" width="7.2" height="13.2" rx="3.6" />
+          <path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5M8.5 21.5h7" />
+        </svg>
+      )
+    }
+  </span>
+  <svg class="sys" viewBox="0 0 24 18">
+    <path d="M2 6.5a14.5 14.5 0 0 1 20 0M5.6 10.3a9.3 9.3 0 0 1 12.8 0" />
+    <path fill="currentColor" stroke="none" d="M12 17.3 8.5 13.7a5 5 0 0 1 7 0Z" />
+  </svg>
+  <svg class="sys" viewBox="0 0 22 20">
+    <rect x="1" y="1" width="20" height="7.6" rx="3.8" /><circle cx="5" cy="4.8" r="1.9" fill="currentColor" />
+    <rect x="1" y="11.4" width="20" height="7.6" rx="3.8" fill="currentColor" /><circle cx="17" cy="15.2" r="2" class="hole" />
+  </svg>
+  {clock && <span class="clock">9:41 AM</span>}
+</div>
+
+<script>
+  import './gauge';
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1em;
+    height: 2.3em;
+    padding-inline: 1em;
+    background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
+    color: #fff;
+    white-space: nowrap;
+  }
+  .slot {
+    display: grid;
+    place-items: center;
+    width: 3.1em;
+  }
+  .slot > * {
+    grid-area: 1 / 1;
+  }
+  .gauge {
+    --level: 74%;
+    --hold: 84%;
+    position: relative;
+    width: 100%;
+    height: 0.78em;
+    overflow: hidden;
+    border-radius: 0.16em;
+    background: rgb(255 255 255 / 36%);
+  }
+  /* One strip with the three zones; clipping shows it up to the level, or only at the peak mark. */
+  .gauge > * {
+    position: absolute;
+    inset: 0;
+    background: var(--zones);
+  }
+  .gauge i {
+    clip-path: inset(0 calc(100% - var(--level)) 0 0);
+  }
+  .gauge b {
+    clip-path: inset(0 calc(96.5% - var(--hold)) 0 var(--hold));
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mic {
+    height: 1.45em;
+  }
+  .red {
+    color: var(--red);
+  }
+  .sys {
+    height: 0.92em;
+    opacity: 0.9;
+  }
+  .hole {
+    fill: var(--bar-b);
+    stroke: none;
+  }
+  .clock {
+    font-size: 1em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .swap,
+  :global([data-muted]) .gauge {
+    visibility: hidden;
+  }
+  :global([data-muted]) .swap {
+    visibility: visible;
+  }
+</style>

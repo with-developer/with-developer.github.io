@@ -1,0 +1,52 @@
+---
+/**
+ * A disc after three wavelet steps, the way a wavelet codec stores a picture: each step keeps a
+ * half-size copy (top left) and the edges it lost: upright, level and diagonal ones.
+ */
+const size = 512;
+const arc = (cx: number, cy: number, r: number, from: number, to: number) => {
+  const p = (deg: number) => {
+    const a = (deg * Math.PI) / 180;
+    return `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+  };
+  return `M${p(from)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${p(to)}`;
+};
+const levels = [1, 2, 3].map((step) => {
+  const s = size / 2 ** step;
+  const r = s * 0.34;
+  const mid = s / 2;
+  const upright = [-52, 128].map((a) => arc(s + mid, mid, r, a, a + 104)).join('');
+  const level = [38, 218].map((a) => arc(mid, s + mid, r, a, a + 104)).join('');
+  const diagonal = [30, 120, 210, 300].map((a) => arc(s + mid, s + mid, r, a, a + 30)).join('');
+  return { s, d: upright + level + diagonal, width: 3 + step * 1.5, opacity: 0.45 + step * 0.18 };
+});
+const rest = size / 8;
+---
+
+<svg viewBox={`0 0 ${size} ${size / 2}`} aria-hidden="true">
+  <defs>
+    <radialGradient id="ember" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#ffe0a6"></stop>
+      <stop offset="0.5" stop-color="#ff8a3c"></stop>
+      <stop offset="1" stop-color="#d8401f"></stop>
+    </radialGradient>
+  </defs>
+  <g fill="none" stroke="#ff8a3c" stroke-linecap="round">
+    {
+      levels.map(({ s, d, width, opacity }) => (
+        <>
+          <path d={`M${s} 0V${2 * s}M0 ${s}H${2 * s}`} stroke="#5a2f1e" stroke-width="1.5" />
+          <path d={d} stroke-width={width} opacity={opacity} />
+        </>
+      ))
+    }
+    <path d={`M0 .75H${size}`} stroke="#5a2f1e" stroke-width="1.5"></path>
+  </g>
+  <circle cx={rest / 2} cy={rest / 2} r={rest * 0.34} fill="url(#ember)"></circle>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+  }
+</style>

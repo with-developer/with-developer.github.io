@@ -1,0 +1,37 @@
+# with-developer.github.io
+
+The [With Developer](https://with-developer.github.io/) site: a home page, and a product, support and privacy page for each app, in English and Korean. Built with [Astro](https://astro.build) into plain HTML and CSS.
+
+```sh
+nvm use        # Node 24
+npm install
+npm run dev    # http://localhost:4321
+npm run build  # type check, build into dist/, then check links, search tags and the sitemap
+```
+
+A push to `master` builds the site and puts it live (`.github/workflows/deploy.yml`).
+
+## Where things are
+
+- `src/apps/<app>/`: everything about one app. `en.ts` and `ko.ts` hold the text, `privacy.*.md` the privacy policy.
+- `src/home.ts`: the text of the home page, and the tools that have a site of their own.
+- `src/site.ts`: the name, contact address, search engine ownership tags and shared words.
+- `public/`: files served as they are, such as `robots.txt`.
+
+## Add an app
+
+1. Copy `src/apps/micmeter/` to `src/apps/<app>/` and change the text and pictures.
+2. Add a 1200×630 PNG per language to `public/assets/img/` for link previews.
+3. Add the app to the list in `src/apps/index.ts`.
+
+The home page, the three pages in both languages, the sitemap, the language links and the structured data follow from that.
+
+## Korean text
+
+Write sentences in 합니다체, and headings as short phrases. Quote an app’s own words exactly as the app shows them, even when the app uses another tone.
+
+## When an app changes
+
+- Update `en.ts` and `ko.ts` when a release changes what the app does or says.
+- Keep `price` equal to the App Store price.
+- When the privacy policy changes, also change `effective` at the top of `privacy.en.md` and `privacy.ko.md`.
