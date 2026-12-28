@@ -14,7 +14,7 @@ export const home = {
   ko: {
     title: 'With Developer — 필요할 때 만드는 앱과 도구',
     description:
-      'With Developer는 맥 메뉴 막대에 마이크 음량을 보여 주는 MicMeter와 오픈 소스 도구를 만듭니다. 리눅스 서버 보안 점검 도구 vmsctl, 영상 코덱 emberwave, GitHub README용 Dreamhack 카드가 있습니다.',
+      'With Developer는 맥 메뉴 막대에 마이크 음량을 보여 주는 MicMeter와 오픈 소스 도구를 만듭니다. 리눅스 서버 보안 점검 도구 vmsctl, 비디오 코덱 emberwave, GitHub README용 Dreamhack 카드가 있습니다.',
     headline: '필요한 게 생기면 직접 만듭니다',
     intro:
       'With Developer는 필요에 따라 맥 앱, 아이폰 앱, 오픈 소스 도구를 만드는 개인 개발자입니다.',
@@ -41,14 +41,14 @@ export const tools: { id: string; name: string; wide?: boolean; text: Record<Lan
         href: '/vmsctl/',
         kind: 'Open source · Linux security audits',
         summary:
-          'Checks a Linux server’s security settings against the KISA CII and DISA STIG baselines. Every verdict shows the file and value behind it, and what can’t be decided is never marked as passing.',
+          'Checks a Linux server’s security settings against Korea’s KISA guide and the US DISA STIG. Every failure shows the evidence and how to fix it, and what can’t be decided is never marked as passing. A dashboard brings the results of all your servers together.',
         more: 'More about vmsctl',
       },
       ko: {
         href: '/vmsctl/ko/',
         kind: '오픈 소스 · 리눅스 서버 취약점 점검',
         summary:
-          '리눅스 서버의 보안 설정을 KISA 주요정보통신기반시설 기준과 DISA STIG에 맞춰 점검합니다. 판정마다 어느 파일의 어떤 값 때문인지 보여 주고, 확인할 수 없는 항목은 통과로 처리하지 않습니다.',
+          '리눅스 서버의 보안 설정을 KISA 주요정보통신기반시설 가이드와 미국 DISA STIG에 맞춰 점검합니다. 실패한 항목마다 근거와 조치 방법을 보여 주고, 판단하지 못한 항목은 통과로 처리하지 않습니다. 여러 서버의 결과는 대시보드에서 한 번에 봅니다.',
         more: 'vmsctl 자세히 보기',
       },
     },
@@ -61,16 +61,16 @@ export const tools: { id: string; name: string; wide?: boolean; text: Record<Lan
         href: '/emberwave/',
         kind: 'Open source · Video codec',
         summary:
-          'PyroWave’s low-latency wavelet video codec, rewritten in Rust and WGSL on wgpu. Runs on Metal, Vulkan, DX12 and WebGPU, with a C API, an iOS XCFramework and a browser player.',
-        more: 'Open the emberwave player',
+          'PyroWave, a video codec for streaming games over a local network, rewritten in Rust and WGSL. On an Apple M3 Max, a 4K frame encodes in 1.9 ms and decodes in 1.2 ms. Runs on Mac, Windows, Linux and iPhone, and in the browser.',
+        more: 'Play it in your browser',
       },
       ko: {
         href: '/emberwave/',
         hreflang: 'en',
-        kind: '오픈 소스 · 영상 코덱',
+        kind: '오픈 소스 · 비디오 코덱',
         summary:
-          'PyroWave의 저지연 웨이블릿 영상 코덱을 Rust와 WGSL로 wgpu 위에 다시 작성했습니다. Metal, Vulkan, DX12, WebGPU에서 동작하고, C API와 iOS XCFramework, 브라우저 플레이어를 함께 제공합니다.',
-        more: 'emberwave 플레이어 열기(영어)',
+          '로컬 네트워크에서 게임을 스트리밍하는 데 쓰는 비디오 코덱 PyroWave를 Rust와 WGSL로 새로 구현했습니다. Apple M3 Max에서 4K 프레임 하나를 1.9 ms에 인코딩하고 1.2 ms에 디코딩합니다. 맥, Windows, Linux, iPhone은 물론 브라우저에서도 동작합니다.',
+        more: '브라우저에서 재생해 보기(영어)',
       },
     },
   },
