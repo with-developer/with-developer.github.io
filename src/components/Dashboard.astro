@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets';
+import type { Lang } from '../site';
+import enDark from '../assets/vmsctl/dashboard-en-dark.png';
+import enLight from '../assets/vmsctl/dashboard-en-light.png';
+import koDark from '../assets/vmsctl/dashboard-ko-dark.png';
+import koLight from '../assets/vmsctl/dashboard-ko-light.png';
+
+/** The vmsctl dashboard with the made-up servers of its live demo, in the language and theme of the page. */
+interface Props {
+  lang: Lang;
+}
+
+const pictures = { en: [enLight, enDark], ko: [koLight, koDark] };
+const [light, dark] = await Promise.all(
+  pictures[Astro.props.lang].map((src) => getImage({ src, width: 510, densities: [1, 2, 3], format: 'webp' })),
+);
+---
+
+<picture class="dashboard">
+  <source srcset={dark.srcSet.attribute} media="(prefers-color-scheme: dark)" />
+  <img src={light.src} srcset={light.srcSet.attribute} width="600" height="470" alt="" loading="lazy" />
+</picture>
+
+<style>
+  .dashboard {
+    display: block;
+    height: 300px;
+    margin-inline: clamp(24px, 3vw, 40px);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 10px 40px rgb(16 33 61 / 0.18);
+    overflow: hidden;
+  }
+  /* On a narrow card the picture keeps a readable size and shows its left part. */
+  img {
+    display: block;
+    width: max(100%, 440px);
+    max-width: none;
+    height: auto;
+  }
+</style>
