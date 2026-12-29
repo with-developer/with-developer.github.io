@@ -1,16 +1,16 @@
 import type { AppText } from '../types';
 
 export const en: AppText = {
-  title: 'Salary Run — Watch today’s pay add up in the Mac menu bar',
+  title: 'Salary Run — Watch your pay grow in the Mac menu bar',
   description:
-    'Salary Run is a free Mac app that works out what you’ve earned today from your salary, daily or hourly pay, and counts it up live in the menu bar while a cat works along. Your pay never leaves your Mac.',
+    'Salary Run is a free Mac app that works out what you’ve earned so far from your salary, daily or hourly pay, and counts it up live in the menu bar while a cat works along. Your pay never leaves your Mac.',
   kind: 'Mac app',
   summary:
-    'See what you’ve earned today count up live in the Mac menu bar, with a cat that works the same hours you do. The pay you enter never leaves your Mac.',
+    'See your pay grow live in the Mac menu bar as you work, with a cat that works the same hours you do. The pay you enter never leaves your Mac.',
   more: 'More about Salary Run',
-  headline: 'Watch today’s pay add up in your menu bar',
-  lede: 'Salary Run is a Mac app that shows what you’ve earned so far today, counting up live in the menu bar. Enter your pay and work hours, and a cat gets to work beside the number.',
-  requirements: 'macOS 13 Ventura or later · Apple silicon and Intel',
+  headline: 'Watch your pay grow as\u00a0you\u00a0work',
+  lede: 'Salary Run is a Mac app that shows what you’ve earned so far, ticking up live in the menu bar. Enter your pay and work hours once, and a cute little cat works right beside the number.',
+  requirements: 'macOS 13 Ventura or later · Apple silicon and Intel\u00a0· 16\u00a0languages',
   price: { amount: '0', currency: 'USD', label: 'Free' },
   features: [
     {
@@ -22,7 +22,7 @@ export const en: AppText = {
         },
         {
           name: 'Your hours and workdays',
-          text: 'Set when work starts, when it ends and which days you work. If work ends earlier than it starts, Salary Run counts past midnight, so night shifts work too.',
+          text: 'Type when work starts and ends, or pick the times from a list, and choose the days you work. If work ends earlier than it starts, Salary Run counts past midnight, so night shifts work too.',
         },
         {
           name: 'Your payday and currency',
@@ -44,6 +44,10 @@ export const en: AppText = {
         {
           name: 'Asks for no permissions',
           text: 'It never asks for the microphone, camera, location, Accessibility or anything else.',
+        },
+        {
+          name: 'Speaks 16 languages',
+          text: 'English, Korean, Japanese, Simplified and Traditional Chinese, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Dutch, Polish, Turkish, Vietnamese and Indonesian.',
         },
       ],
     },
@@ -72,11 +76,11 @@ export const en: AppText = {
     },
     {
       q: 'Can I hide the amounts when someone can see my screen?',
-      a: 'Yes. Click the cat in the menu bar, and the window has a button that hides the amounts. Any amount in the menu bar disappears, and the amounts in the window turn into dots. Work progress stays, since it shows no money. The amounts stay hidden until you show them again. The Settings window still shows the pay you entered, so keep it closed while you share your screen.',
+      a: 'Yes. Click the cat in the menu bar, then “Hide Amounts” in the window that opens. Any amount in the menu bar disappears, and the amounts in the window turn into dots. Work progress stays, since it shows no money. The amounts stay hidden until you click “Show Amounts”. The Settings window still shows the pay you entered, so keep it closed while you share your screen.',
     },
     {
       q: 'What happens on days off?',
-      a: 'The amount stays still, and the cat sleeps. A night shift that began the day before still counts until it ends. The window tells you when you’re back at work.',
+      a: 'The amount stays still, and the cat sleeps. You still see what you’ve earned this pay period. A night shift that began the day before still counts until it ends. The window tells you when you’re back at work.',
     },
     {
       q: 'How much does Salary Run cost?',
@@ -106,7 +110,7 @@ export const en: AppText = {
     intro: 'Need help, found a bug, or have an idea? Send an email.',
     includeTitle: 'Details that help',
     include: [
-      'Your macOS version',
+      'Your macOS version, and the Salary Run version (at the bottom of the Settings window)',
       'Your pay type (monthly, daily or hourly), work hours, workdays and payday',
       'What you expected and what happened',
       'There’s no need to tell us what you earn. If you send a screenshot, hide the amounts first. The Settings window still shows your pay, so cover it there.',
@@ -114,11 +118,15 @@ export const en: AppText = {
     faq: [
       {
         q: 'The amount doesn’t match my pay stub',
-        a: 'Salary Run spreads the pay you enter evenly over your work hours. If that’s your pay before tax, the amount is before tax too. Tax and deductions, public holidays, time off, overtime and lunch breaks are not counted, so your pay stub can differ. To see something closer to your take-home pay, enter the amount after tax.',
+        a: 'Salary Run spreads the pay you enter evenly over your work hours. If that’s your pay before tax, the amount is before tax too. Tax and deductions, public holidays, time off, overtime and lunch breaks are not counted, so your pay stub can differ. To see something closer to your take-home pay, enter the amount after tax. Also check that Settings match your job: unless you change them, payday is the 1st, and work runs from 9 AM to 6 PM, Monday to Friday.',
       },
       {
         q: 'Does lunch count as work time?',
         a: 'Yes. Everything from the start of work to the end counts, and lunch isn’t taken out. With monthly or daily pay, the total for the day comes out the same. With hourly pay, lunch adds to the total: if yours is unpaid, set work to end that much earlier.',
+      },
+      {
+        q: 'If I change my pay or hours, does the amount so far change too?',
+        a: 'Yes. Salary Run keeps no running total. It works out the amount from your current settings, starting at your last payday, so a raise or new hours also change the days you’ve already worked in this pay period. That’s why there’s no button to reset the amount. Type a new pay, and the new amount shows a moment later.',
       },
       {
         q: 'The amount isn’t going up',
@@ -126,11 +134,11 @@ export const en: AppText = {
       },
       {
         q: 'The menu bar shows only the cat',
-        a: 'The amounts are hidden, the menu bar is set to show just the cat, or no pay has been entered yet. On a day off you may see only the cat too. Click the cat to show the amounts again or to open Settings.',
+        a: 'The amounts are hidden, “Show in menu bar” in Settings is set to “Cat only”, or no pay has been entered yet. On a day off you may see only the cat too. Click the cat, then “Show Amounts” or “Settings”.',
       },
       {
         q: 'I can’t find the cat in the menu bar',
-        a: 'Salary Run has no Dock icon and lives only in the menu bar. If it’s running and you still don’t see it, the menu bar may be full: quit a few other menu bar apps. On macOS 26 or later, also check that Salary Run is allowed in System Settings › Menu Bar.',
+        a: 'Salary Run has no Dock icon and lives only in the menu bar. If it’s running and you still don’t see it, the menu bar may be full: quit a few other menu bar apps. On macOS 26 or later, also check that Salary Run is allowed in System Settings › Menu Bar. Even while the cat is out of sight, opening Salary Run again from Applications brings up its Settings window.',
       },
       {
         q: 'I don’t see the pay period or payday',
@@ -146,11 +154,11 @@ export const en: AppText = {
       },
       {
         q: 'How do I start Salary Run when I log in?',
-        a: 'Turn on launching at login in Settings. If macOS needs your approval, allow Salary Run in System Settings › General › Login Items.',
+        a: 'Turn on “Launch at login” in Settings. If a message says that Login Items must allow it, click “Open Login Items…” and allow Salary Run there.',
       },
       {
         q: 'How do I quit or remove Salary Run?',
-        a: 'Click the cat in the menu bar, then the power button at the bottom right of the window. To remove the app, turn off launching at login first, quit Salary Run, then move it from Applications to the Trash. Your pay and settings may stay on your Mac in <code>~/Library/Containers/com.withdeveloper.SalaryRun/</code>: to remove them too, delete that folder (in Finder, choose Go › Go to Folder… and paste the path).',
+        a: 'Click the cat in the menu bar, then the power button at the bottom right of the window. To remove the app, turn off “Launch at login” in Settings first, quit Salary Run, then move it from Applications to the Trash. Your pay and settings may stay on your Mac in <code>~/Library/Containers/com.withdeveloper.SalaryRun/</code>: to remove them too, delete that folder (in Finder, choose Go › Go to Folder… and paste the path).',
       },
     ],
     privacy: 'The pay you enter never leaves your Mac. Salary Run collects no data and does not connect to the internet.',
@@ -163,13 +171,14 @@ export const en: AppText = {
   },
   os: 'macOS 13.0 or later',
   featureList: [
-    'Today’s earnings in the menu bar, updated every second',
-    'Menu bar shows today’s earnings, this pay period, work progress or just the cat',
+    'What you’ve earned so far in the menu bar, updated every second',
+    'Menu bar shows this pay period, today’s earnings, work progress or just the cat',
     'Monthly, daily or hourly pay, with currency, payday, work hours and workdays',
     'Night shifts that pass midnight',
     'Days until payday',
     'One button hides the amounts in the menu bar and the window',
     'A cat that works the hours you work',
     'No network access, no data collection',
+    '16 languages',
   ],
 };
