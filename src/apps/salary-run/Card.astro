@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../../site';
+import Mac from '../../components/Mac.astro';
+import { demo } from './demo';
+import Item from './Item.astro';
+import Money from './Money.astro';
+import Popover from './Popover.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { clock, text, ...pay } = demo(lang);
+---
+
+<div class="card-picture" data-pay={JSON.stringify(pay)} aria-hidden="true">
+  <Mac clock={clock}>
+    <Item slot="item"><Money name="today" text={text.today} /></Item>
+    <div class="under"><Popover lang={lang} /></div>
+  </Mac>
+</div>
+
+<script>
+  import './pay';
+</script>
+
+<style>
+  .card-picture {
+    container-type: inline-size;
+  }
+  .card-picture :global(.mac) {
+    /* The fade ends before the window. */
+    --fade: clamp(0px, 100% - 25.4em, 14%);
+    height: 100%;
+    font-size: clamp(10px, 3.6cqi, 16.5px);
+  }
+  .under {
+    width: 23.08em;
+    margin: 0.75em 1em 0 auto;
+  }
+</style>
