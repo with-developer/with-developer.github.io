@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../../site';
-import Mac from './Mac.astro';
+import Mac from '../../components/Mac.astro';
+import Gauge from './Gauge.astro';
 
 /** The menu bar with MicMeter's menu open. Its first item works, as in the app. */
 interface Props {
@@ -36,7 +37,8 @@ const t = words[Astro.props.lang];
 ---
 
 <div class="demo" data-demo>
-  <Mac switchable>
+  <Mac>
+    <Gauge slot="item" switchable />
     <div class="menu">
       <button type="button"
         ><span><span class="on">{t.mute}</span><span class="off">{t.unmute}</span> ({t.mic})</span><kbd>⌃⌥⌘M</kbd></button

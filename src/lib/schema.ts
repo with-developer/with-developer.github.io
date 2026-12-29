@@ -67,6 +67,8 @@ export const appId = (app: App) => ({ '@id': absolute(`/${app.slug}/#app`) });
  */
 export const software = (app: App, lang: Lang, screenshots: string[]) => {
   const t = app.text[lang];
+  const sameAs = [app.repo, app.text.en.storeUrl].filter(Boolean);
+  // Facts the app does not have yet are undefined, and so left out of the page.
   return {
     '@type': 'SoftwareApplication',
     ...appId(app),
@@ -75,15 +77,15 @@ export const software = (app: App, lang: Lang, screenshots: string[]) => {
     description: t.description,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: t.os,
-    offers: { '@type': 'Offer', price: t.price.amount, priceCurrency: t.price.currency, url: t.storeUrl },
+    offers: t.storeUrl && { '@type': 'Offer', price: t.price.amount, priceCurrency: t.price.currency, url: t.storeUrl },
     downloadUrl: t.storeUrl,
     installUrl: t.storeUrl,
-    image: absolute(app.iconUrl),
-    screenshot: screenshots.map(absolute),
+    image: app.iconUrl && absolute(app.iconUrl),
+    screenshot: screenshots.length ? screenshots.map(absolute) : undefined,
     featureList: t.featureList,
     inLanguage: app.languages,
-    license: 'https://opensource.org/licenses/MIT',
-    sameAs: [app.repo, app.text.en.storeUrl],
+    license: app.repo && 'https://opensource.org/licenses/MIT',
+    sameAs: sameAs.length ? sameAs : undefined,
     author: ORG,
     publisher: ORG,
   };

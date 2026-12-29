@@ -1,0 +1,56 @@
+---
+/**
+ * The right end of a Mac menu bar, drawn at any size (font-size sets the scale). The slot is the
+ * app's own item.
+ */
+interface Props {
+  /** The time it shows, or false for no clock. */
+  clock?: string | false;
+}
+const { clock = '9:41 AM' } = Astro.props;
+---
+
+<div class="bar" aria-hidden="true">
+  <slot />
+  <svg class="sys" viewBox="0 0 24 18">
+    <path d="M2 6.5a14.5 14.5 0 0 1 20 0M5.6 10.3a9.3 9.3 0 0 1 12.8 0" />
+    <path fill="currentColor" stroke="none" d="M12 17.3 8.5 13.7a5 5 0 0 1 7 0Z" />
+  </svg>
+  <svg class="sys" viewBox="0 0 22 20">
+    <rect x="1" y="1" width="20" height="7.6" rx="3.8" /><circle cx="5" cy="4.8" r="1.9" fill="currentColor" />
+    <rect x="1" y="11.4" width="20" height="7.6" rx="3.8" fill="currentColor" /><circle cx="17" cy="15.2" r="2" class="hole" />
+  </svg>
+  {clock && <span class="clock">{clock}</span>}
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1em;
+    height: 2.3em;
+    padding-inline: 1em;
+    background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
+    color: #fff;
+    white-space: nowrap;
+  }
+  .sys {
+    height: 0.92em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.9;
+  }
+  .hole {
+    fill: var(--bar-b);
+    stroke: none;
+  }
+  .clock {
+    font-size: 1em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
