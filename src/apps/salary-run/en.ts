@@ -142,7 +142,7 @@ export const en: AppText = {
       },
       {
         q: 'How do I enter a night shift, such as 10 PM to 7 AM?',
-        a: 'Set work to start at 10 PM and end at 7 AM. When work ends earlier than it starts, Salary Run counts it as ending the next day. For workdays, pick the days your shifts start. Today’s earnings start again from zero at midnight, even in the middle of a shift. With monthly or hourly pay, the menu bar can show this pay period instead, which starts over only on payday.',
+        a: 'Set work to start at 10 PM and end at 7 AM. When work ends earlier than it starts, Salary Run counts it as ending the next day. For workdays, pick the days your shifts start. Today’s earnings keep going up past midnight, and after work they still show what that shift earned. They start again from zero when your next shift begins or, if you don’t work that night, at the end of the day.',
       },
       {
         q: 'How do I start Salary Run when I log in?',
