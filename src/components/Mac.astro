@@ -1,14 +1,14 @@
 ---
-/** The top right corner of a Mac screen. What is inside sits under the menu bar. */
-import Bar from './Bar.astro';
+/** The top right corner of a Mac screen: the app's menu bar item ("item"), and what is under the bar. */
+import MenuBar from './MenuBar.astro';
 interface Props {
-  switchable?: boolean;
+  clock?: string;
 }
 ---
 
 <div class="mac">
   <div class="screen">
-    <Bar switchable={Astro.props.switchable} />
+    <MenuBar clock={Astro.props.clock}><slot name="item" /></MenuBar>
     <slot />
   </div>
 </div>

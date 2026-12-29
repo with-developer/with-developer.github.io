@@ -13,9 +13,10 @@ export const getStaticPaths = () =>
 const { lang, app } = Astro.props as { lang: Lang; app: App };
 const { Hero, Explain } = app;
 const t = app.text[lang];
+const u = ui[lang];
 const path = `/${app.slug}/`;
-const screenshot = await getImage({ src: t.settings.image, format: 'png' });
-const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
+const screenshots = t.settings ? [(await getImage({ src: t.settings.image, format: 'png' })).src] : [];
+const [before, link, after] = u.moreHelp.split(/[{}]/);
 ---
 
 <AppPage
@@ -25,7 +26,7 @@ const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
   title={t.title}
   description={t.description}
   schema={graph(
-    software(app, lang, [screenshot.src]),
+    software(app, lang, screenshots),
     organization(),
     breadcrumbs(lang, [app.name, path]),
     faqPage(lang, path, t.faq),
@@ -35,18 +36,18 @@ const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
     <div class="wrap">
       <div class="words">
         <p class="name">
-          <Picture src={app.icon} width={64} densities={[1, 2, 3]} formats={['webp']} alt="" loading="eager" />{app.name}
+          {app.icon && <Picture src={app.icon} width={64} densities={[1, 2, 3]} formats={['webp']} alt="" loading="eager" />}{app.name}
         </p>
         <h1>{t.headline}</h1>
         <p class="lede">{t.lede}</p>
         <div class="actions">
-          <a class="btn" href={t.storeUrl}>{t.storeLabel}</a>
-          <a class="btn ghost" href={app.repo}>{t.sourceLabel}</a>
+          {t.storeUrl ? <a class="btn" href={t.storeUrl}>{u.getApp}</a> : <p class="soon">{u.soon}</p>}
+          {app.repo && <a class="btn ghost" href={app.repo}>{u.viewSource}</a>}
         </div>
         <p class="fine">{t.price.label}<br />{t.requirements}</p>
         <p class="fine help">
-          <a href={localPath(lang, `${path}support/`)}>{ui[lang].support}</a>
-          <a href={localPath(lang, `${path}privacy/`)}>{ui[lang].privacy}</a>
+          <a href={localPath(lang, `${path}support/`)}>{u.support}</a>
+          <a href={localPath(lang, `${path}privacy/`)}>{u.privacy}</a>
         </p>
       </div>
       <Hero lang={lang} />
@@ -87,24 +88,28 @@ const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
     }
   </div>
 
-  <div class="soft">
-    <section class="wrap section settings">
-      <div class="shot">
-        <Picture src={t.settings.image} width={440} densities={[1, 2]} formats={['avif', 'webp']} alt={t.settings.alt} />
+  {
+    t.settings && (
+      <div class="soft">
+        <section class="wrap section settings">
+          <div class="shot">
+            <Picture src={t.settings.image} width={440} densities={[1, 2]} formats={['avif', 'webp']} alt={t.settings.alt} />
+          </div>
+          <div>
+            <h2>{t.settings.title}</h2>
+            <p>{t.settings.text}</p>
+            <ul>
+              {t.settings.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+        </section>
       </div>
-      <div>
-        <h2>{t.settings.title}</h2>
-        <p>{t.settings.text}</p>
-        <ul>
-          {t.settings.points.map((point) => <li>{point}</li>)}
-        </ul>
-      </div>
-    </section>
-  </div>
+    )
+  }
 
   <section class="wrap section questions" id="faq">
     <div>
-      <h2>{ui[lang].faq}</h2>
+      <h2>{u.faq}</h2>
       <p>{before}<a href={localPath(lang, `${path}support/`)}>{link}</a>{after}</p>
     </div>
     <Faq items={t.faq} />
@@ -115,7 +120,7 @@ const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
       <div>
         <h2>{t.download.title}</h2>
         <p>{t.download.text}</p>
-        <a class="btn" href={t.storeUrl}>{t.storeLabel}</a>
+        {t.storeUrl ? <a class="btn" href={t.storeUrl}>{u.getApp}</a> : <p class="soon">{u.soon}</p>}
       </div>
       <div>
         <dl class="spec">
@@ -128,10 +133,14 @@ const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
             ))
           }
         </dl>
-        <details>
-          <summary>{t.download.build}</summary>
-          <pre><code>{app.build}</code></pre>
-        </details>
+        {
+          app.build && (
+            <details>
+              <summary>{u.build}</summary>
+              <pre><code>{app.build}</code></pre>
+            </details>
+          )
+        }
       </div>
     </div>
   </section>
@@ -151,16 +160,25 @@ const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 0 0 22px -6px;
+    margin: 0 0 22px;
     font-size: 1.35rem;
     font-weight: 700;
     letter-spacing: -0.01em;
+  }
+  .name :global(picture) {
+    margin-left: -6px;
   }
   .lede {
     max-width: 32em;
     margin: 22px 0 28px;
     color: var(--night-ink-2);
     font-size: 1.125rem;
+  }
+  .get > div > .soon,
+  .soon {
+    margin: 0;
+    color: var(--night-ink);
+    font-weight: 600;
   }
   .fine {
     margin: 20px 0 0;
@@ -180,6 +198,9 @@ const [before, link, after] = ui[lang].moreHelp.split(/[{}]/);
   .features {
     display: grid;
     gap: clamp(48px, 6vw, 80px);
+  }
+  .features:has(+ .questions) {
+    padding-bottom: 0;
   }
   .features h2,
   .uses h2 {

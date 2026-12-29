@@ -1,8 +1,9 @@
 ---
-import Mac from './Mac.astro';
+import Mac from '../../components/Mac.astro';
+import Gauge from './Gauge.astro';
 ---
 
-<div class="card-picture"><Mac /></div>
+<div class="card-picture"><Mac><Gauge slot="item" /></Mac></div>
 
 <style>
   .card-picture {

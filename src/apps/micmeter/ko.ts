@@ -12,8 +12,6 @@ export const ko: AppText = {
   lede: 'MicMeter는 맥 메뉴 막대(상단바)에 마이크 입력 음량을 게이지로 보여 주는 앱입니다. 말하면 게이지가 바로 움직이고, 어느 앱에서든 단축키 한 번이면 마이크가 음소거됩니다.',
   requirements: 'macOS 14 Sonoma 이상 · Apple 실리콘과 인텔 · 16개 언어',
   storeUrl: 'https://apps.apple.com/kr/app/id6848478320',
-  storeLabel: 'Mac App Store에서 받기',
-  sourceLabel: 'GitHub에서 소스 보기',
   price: { amount: '1100', currency: 'KRW', label: '₩1,100, 한 번만 결제' },
   features: [
     {
@@ -146,7 +144,6 @@ export const ko: AppText = {
       ['권한', '마이크만 필요(처음 열 때 요청)'],
       ['소스 코드', '<a href="https://github.com/with-developer/MicMeter">MIT 라이선스</a>'],
     ],
-    build: 'Xcode가 있다면 소스에서 직접 빌드할 수도 있습니다',
   },
   support: {
     title: 'MicMeter 지원 — 문의와 도움말',
@@ -154,7 +151,6 @@ export const ko: AppText = {
       '맥 메뉴 막대 마이크 음량 앱 MicMeter의 도움말입니다. 게이지가 안 보일 때, 마이크 권한, AirPods, 마이크 끄기 단축키 문제를 해결하고 이메일이나 GitHub로 문의할 수 있습니다.',
     heading: 'MicMeter 지원',
     intro: '사용 중 도움이 필요하거나, 버그를 발견했거나, 아이디어가 있다면 알려 주세요.',
-    issues: '버그 제보나 기능 제안 남기기',
     includeTitle: '함께 적어 주시면 도움이 되는 내용',
     include: [
       'MicMeter 버전(설정 창 맨 아래에 표시)',
