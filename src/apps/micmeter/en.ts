@@ -12,8 +12,6 @@ export const en: AppText = {
   lede: 'MicMeter is a Mac app that shows your microphone’s input level as a small live gauge in the menu bar. It moves as you speak, and one shortcut mutes the mic from any app.',
   requirements: 'macOS 14 Sonoma or later · Apple silicon and Intel · 16 languages',
   storeUrl: 'https://apps.apple.com/app/id6848478320',
-  storeLabel: 'Get it on the Mac App Store',
-  sourceLabel: 'View source on GitHub',
   price: { amount: '0.49', currency: 'USD', label: '$0.49 in the US, pay once' },
   features: [
     {
@@ -146,7 +144,6 @@ export const en: AppText = {
       ['Permission', 'Microphone access only, asked for on first launch'],
       ['Source code', '<a href="https://github.com/with-developer/MicMeter">MIT license</a>'],
     ],
-    build: 'Have Xcode? You can also build it from source',
   },
   support: {
     title: 'MicMeter Support — Help and contact',
@@ -154,7 +151,6 @@ export const en: AppText = {
       'Help for MicMeter, the microphone level meter for the Mac menu bar: a missing gauge, microphone access, AirPods and the mute shortcut, plus how to get in touch by email or GitHub.',
     heading: 'MicMeter Support',
     intro: 'Need help, found a bug, or have an idea? Get in touch.',
-    issues: 'Report a bug or suggest a feature',
     includeTitle: 'Details that help',
     include: [
       'The MicMeter version, shown at the bottom of the Settings window',

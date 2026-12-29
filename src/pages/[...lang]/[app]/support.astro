@@ -35,12 +35,16 @@ const path = `/${app.slug}/support/`;
     <dl class="ways">
       <div>
         <dt>{u.email}</dt>
-        <dd><a href={`mailto:${SITE.email}?subject=${app.name}`}>{SITE.email}</a></dd>
+        <dd><a href={`mailto:${SITE.email}?subject=${encodeURIComponent(app.name)}`}>{SITE.email}</a></dd>
       </div>
-      <div>
-        <dt>GitHub</dt>
-        <dd><a href={`${app.repo}/issues`}>{t.issues}</a></dd>
-      </div>
+      {
+        app.repo && (
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href={`${app.repo}/issues`}>{u.issues}</a></dd>
+          </div>
+        )
+      }
     </dl>
 
     <h2>{t.includeTitle}</h2>

@@ -20,22 +20,20 @@ export interface AppText {
   headline: string;
   lede: string;
   requirements: string;
-  storeUrl: string;
-  storeLabel: string;
-  sourceLabel: string;
+  /** Leave out until the app is on the Mac App Store: the pages then say that it is coming. */
+  storeUrl?: string;
   /** Shown on the page and in the structured data. Keep equal to the App Store price of that country. */
   price: { amount: string; currency: string; label: string };
   features: { title: string; items: { name: string; text: string }[] }[];
   uses: { title: string; items: { name: string; text: string }[] };
-  settings: { title: string; text: string; points: string[]; image: ImageMetadata; alt: string };
+  settings?: { title: string; text: string; points: string[]; image: ImageMetadata; alt: string };
   faq: Faq[];
-  download: { title: string; text: string; spec: [string, string][]; build: string };
+  download: { title: string; text: string; spec: [string, string][] };
   support: {
     title: string;
     description: string;
     heading: string;
     intro: string;
-    issues: string;
     includeTitle: string;
     include: string[];
     faq: Faq[];
@@ -50,15 +48,16 @@ export interface AppText {
 export interface App {
   slug: string;
   name: string;
-  repo: string;
-  icon: ImageMetadata;
+  /** The public repository, for an open-source app. */
+  repo?: string;
+  icon?: ImageMetadata;
   /** Icon for structured data, and 1200x630 PNG per language for link previews. Both under public/. */
-  iconUrl: string;
-  ogImage: Record<Lang, string>;
-  ogAlt: Record<Lang, string>;
+  iconUrl?: string;
+  ogImage?: Record<Lang, string>;
+  ogAlt?: Record<Lang, string>;
   languages: string[];
   /** Shell commands that build the app from source. */
-  build: string;
+  build?: string;
   /** The picture at the top of the product page, and an explanation below it. */
   Hero: AstroComponentFactory;
   Explain?: AstroComponentFactory;
