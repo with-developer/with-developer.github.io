@@ -1,0 +1,20 @@
+---
+/** Salary Run's item in the menu bar: the cat, and the text beside it if there is any. */
+import Cat from './Cat.astro';
+---
+
+<span class="item"><span class="small"><Cat on="menu-bar" /></span><slot /></span>
+
+<style>
+  .item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.3em;
+    font-variant-numeric: tabular-nums;
+  }
+  .small {
+    flex: none;
+    width: 1.92em;
+  }
+</style>

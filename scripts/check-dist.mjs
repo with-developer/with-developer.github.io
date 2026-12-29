@@ -5,8 +5,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const SITE = 'https://with-developer.github.io';
-/** Addresses the App Store, the MicMeter app and search engines point to. They must never go away. */
-const PERMANENT = ['/', '/micmeter/', '/micmeter/support/', '/micmeter/privacy/'].flatMap((p) => [p, `/ko${p}`]);
+/** Addresses the App Store, the apps and search engines point to. They must never go away. */
+const PERMANENT = ['/', ...['/micmeter/', '/salary-run/'].flatMap((app) => [app, `${app}support/`, `${app}privacy/`])].flatMap((p) => [p, `/ko${p}`]);
 /** Sites under the same address that live in other repositories. */
 const EXTERNAL = /^\/(vmsctl|emberwave)\//;
 

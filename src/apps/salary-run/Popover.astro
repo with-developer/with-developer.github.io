@@ -1,0 +1,190 @@
+---
+/**
+ * The window under the menu bar item, laid out as in the app; font-size sets the scale (13px in the
+ * app). The words are the app's own. "live": its button to hide the amounts works.
+ */
+import type { Lang } from '../../site';
+import { demo } from './demo';
+import Cat from './Cat.astro';
+import Money from './Money.astro';
+
+interface Props {
+  lang: Lang;
+  live?: boolean;
+}
+const { lang, live = false } = Astro.props;
+const words = {
+  en: {
+    today: 'Earned today',
+    perMinute: ['', ' per minute'],
+    day: ['9:00 AM', '3h 36m until work ends', '6:00 PM'],
+    period: 'This pay period',
+    payday: '14 days until payday',
+    share: (percent: string) => [`${percent} of `, ''],
+    settings: 'Settings',
+    hide: 'Hide Amounts',
+    show: 'Show Amounts',
+  },
+  ko: {
+    today: '오늘 번 금액',
+    perMinute: ['분당 ', ''],
+    day: ['오전 9:00', '퇴근까지 3시간 36분', '오후 6:00'],
+    period: '이번 월급',
+    payday: '월급날까지 14일',
+    share: (percent: string) => ['', ` 중 ${percent}`],
+    settings: '설정',
+    hide: '금액 숨기기',
+    show: '금액 보기',
+  },
+};
+const t = words[lang];
+const { text, progress, share } = demo(lang);
+const [before, after] = t.share(text.share);
+const Button = live ? 'button' : 'span';
+---
+
+<div class="popover">
+  <div aria-hidden="true">
+    <p class="ends small"><span>{t.today}</span><span>{t.perMinute[0]}<Money text={text.perMinute} />{t.perMinute[1]}</span></p>
+    <p class="figure"><Money name="today" text={text.today} /></p>
+    <div class="way" style={`--at:${progress}`}><span class="cat-place"><Cat /></span></div>
+    <div class="track" style={`--at:${progress}`}></div>
+    <p class="ends small">
+      <span>{t.day[0]}</span><b>{t.day[1]}</b><span>{t.day[2]}</span>
+    </p>
+    <div class="period">
+      <p class="ends"><span>{t.period}</span><b><Money name="period" text={text.period} /></b></p>
+      <div class="track thin" style={`--at:${share}`}></div>
+      <p class="ends small"><span>{t.payday}</span><span>{before}<Money text={text.pay} />{after}</span></p>
+    </div>
+  </div>
+  <div class="buttons">
+    <span aria-hidden="true">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6" /><circle cx="10" cy="10" r="6" /><path d="M10 1.6v2.6M10 15.8v2.6M1.6 10h2.6M15.8 10h2.6M4 4l1.9 1.9M14.1 14.1 16 16M4 16l1.9-1.9M14.1 5.9 16 4" /></svg>{t.settings}
+    </span>
+    <Button class="hide" {...live ? { type: 'button', 'data-hide': '' } : { 'aria-hidden': 'true' }}>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.6 4.6 10 4.6 18.5 10 18.5 10 15.4 15.4 10 15.4 1.5 10 1.5 10Z" /><circle cx="10" cy="10" r="2.6" /><path class="off" d="m3.6 3 12.8 14" /></svg><span class="when-shown">{t.hide}</span><span class="when-hidden">{t.show}</span>
+    </Button>
+    <span class="quit" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2v7.4M5.8 4.6a7 7 0 1 0 8.4 0" /></svg></span>
+  </div>
+</div>
+
+<style>
+  .popover {
+    --quiet: #60636b;
+    padding: 1.23em 1.23em 0.77em;
+    border-radius: 1em;
+    background: #f6f6f8;
+    box-shadow: 0 14px 40px rgb(20 24 40 / 30%), 0 0 0 0.5px rgb(0 0 0 / 22%);
+    color: #1c1d21;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  p {
+    margin: 0;
+  }
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6em;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .ends b {
+    color: #1c1d21;
+    font-weight: 600;
+  }
+  .small {
+    font-size: 0.8em;
+  }
+  .figure {
+    font: 700 2.77em/1.2 ui-rounded, var(--font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  /* The cat has gone as much of the way as has passed of the working day. */
+  .way {
+    --cat: 7.07em;
+    height: 6.15em;
+    overflow: hidden;
+  }
+  .cat-place {
+    display: block;
+    width: var(--cat);
+    margin-left: calc((100% - var(--cat)) * var(--at));
+    /* The desk is that much above the lower edge of the picture. */
+    transform: translateY(4.55%);
+  }
+  .track {
+    height: 0.46em;
+    margin-bottom: 0.46em;
+    border-radius: 1em;
+    background: linear-gradient(#0a6cf0 0 0) 0 / calc(var(--at) * 100%) 100% no-repeat rgb(0 0 0 / 10%);
+  }
+  .track.thin {
+    height: 0.31em;
+    margin-block: 0.54em;
+    background-image: linear-gradient(#85868b 0 0);
+  }
+  .period {
+    margin-top: 1.08em;
+    padding: 0.77em 0.92em;
+    border-radius: 0.77em;
+    background: rgb(0 0 0 / 6%);
+  }
+  .buttons {
+    display: flex;
+    gap: 0.3em;
+    margin: 0.8em -0.6em 0;
+    color: var(--quiet);
+  }
+  .buttons > * {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2em;
+    padding: 0 0.6em;
+    border: 0;
+    border-radius: 0.46em;
+    background: none;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+  }
+  .quit {
+    margin-left: auto;
+  }
+  .buttons > button {
+    background: rgb(10 108 240 / 12%);
+    color: #0b4fae;
+    cursor: pointer;
+  }
+  .buttons > button:hover {
+    background: rgb(10 108 240 / 20%);
+  }
+  .buttons > button:focus-visible {
+    outline: 3px solid #0b4fae;
+    outline-offset: 2px;
+  }
+  svg {
+    width: 1.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .when-hidden,
+  :global([data-hides]) .when-shown,
+  :global([data-hides]) .off {
+    display: none;
+  }
+  :global([data-hides]) .when-hidden {
+    display: inline;
+  }
+  @media (pointer: coarse) {
+    .buttons > button {
+      min-height: 44px;
+    }
+  }
+</style>
