@@ -1,0 +1,82 @@
+---
+import type { Lang } from '../../site';
+import Mac from '../../components/Mac.astro';
+import { demo } from './demo';
+import Item from './Item.astro';
+import Money from './Money.astro';
+import Popover from './Popover.astro';
+
+/** The menu bar with Salary Run's window open. Its button to hide the amounts works, as in the app. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = {
+  en: {
+    hint: 'Try it: click Hide Amounts. The pay shown is an example.',
+    hidden: 'The menu bar now shows only the cat, and the window shows dots. Click again to bring the amounts back.',
+  },
+  ko: {
+    hint: '금액 숨기기를 눌러 보세요. 표시된 급여는 예시입니다.',
+    hidden: '메뉴 막대에는 고양이만 남고, 창의 금액은 점으로 가려집니다. 다시 누르면 금액이 보입니다.',
+  },
+}[lang];
+const { clock, text, ...pay } = demo(lang);
+---
+
+<div class="demo" data-pay={JSON.stringify(pay)} data-routine>
+  <Mac clock={clock}>
+    <Item slot="item"><span class="amount"><Money name="today" text={text.today} /></span></Item>
+    <div class="under">
+      <Popover lang={lang} live />
+      <p class="hint" role="status"><span class="on">{t.hint}</span><span class="off">{t.hidden}</span></p>
+    </div>
+  </Mac>
+</div>
+
+<script>
+  import './pay';
+</script>
+
+<style>
+  .demo {
+    --popover: min(23.08em, 100% - 24px);
+    /* The fade ends before the window. */
+    --fade: clamp(0px, 100% - 27em, 30%);
+    height: 100%;
+    container-type: inline-size;
+  }
+  .demo :global(.mac) {
+    height: 100%;
+    font-size: clamp(11px, 4.2cqi, 16px);
+  }
+  /* The menu bar shows the cat alone while the amounts are hidden. */
+  .demo[data-hides] .amount {
+    display: none;
+  }
+  /* Centered under the cat and the amount, which are that far from the right edge, if there is room. */
+  .under {
+    --tip: 13.4em;
+    width: var(--popover);
+    margin: 0.75em clamp(12px, var(--tip) - var(--popover) / 2, max(12px, 100% - 12px - var(--popover))) 0 auto;
+  }
+  .hint {
+    margin: 16px 0 24px;
+    color: #2b2e38;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .off,
+  [data-hides] .on {
+    display: none;
+  }
+  [data-hides] .off {
+    display: inline;
+  }
+  @media (max-width: 860px) {
+    .demo {
+      --fade: 0%;
+      margin-left: calc(50% - 50vw);
+    }
+  }
+</style>

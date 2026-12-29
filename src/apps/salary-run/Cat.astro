@@ -1,0 +1,66 @@
+---
+/**
+ * The cat, as wide as its parent. The pictures hold four frames across, and one row for each of
+ * working, rush, coffee, payday and sleep. The speeds are the app's.
+ */
+import light from '../../assets/salary-run/cat-light.webp';
+import dark from '../../assets/salary-run/cat-dark.webp';
+import menuBar from '../../assets/salary-run/cat-menu-bar.webp';
+
+interface Props {
+  act?: 'working' | 'rush' | 'coffee' | 'payday' | 'sleep';
+  /** What it is drawn on. "page" follows the theme of the site. */
+  on?: 'light' | 'page' | 'menu-bar';
+}
+const { act = 'working', on = 'light' } = Astro.props;
+const [a, b] = on === 'menu-bar' ? [menuBar, menuBar] : [light, on === 'page' ? dark : light];
+---
+
+<span class:list={['cat', { tiny: on === 'menu-bar' }]} data-act={act} style={`--light:url(${a.src});--dark:url(${b.src})`}></span>
+
+<style>
+  .cat {
+    --row: 0;
+    --time: 1s;
+    display: block;
+    width: 100%;
+    aspect-ratio: 101 / 88;
+    background: var(--light) 0 calc(var(--row) * 25%) / 400% 500%;
+    image-rendering: pixelated;
+    animation: frames var(--time) steps(4) infinite;
+  }
+  .tiny {
+    image-rendering: auto;
+  }
+  [data-act='rush'] {
+    --row: 1;
+    --time: 0.4s;
+  }
+  [data-act='coffee'] {
+    --row: 2;
+    --time: 1.2s;
+  }
+  [data-act='payday'] {
+    --row: 3;
+    --time: 0.667s;
+  }
+  [data-act='sleep'] {
+    --row: 4;
+    --time: 2s;
+  }
+  @keyframes frames {
+    to {
+      background-position-x: 133.333%;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .cat {
+      background-image: var(--dark);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cat {
+      animation: none;
+    }
+  }
+</style>

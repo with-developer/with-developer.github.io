@@ -33,14 +33,14 @@ const isWide = (i: number) => i === 0 || (i === count - 1 && count % 2 === 0);
   <section class="wrap products" id="products" aria-label={u.products}>
     {
       apps.map(({ name, slug, text, Card }, i) => (
-        <article class:list={['product', 'app', 'night', { wide: isWide(i) }]}>
+        <article class:list={['product', 'app', slug, { wide: isWide(i) }]}>
           <div class="words">
             <h2>{name}</h2>
-            <p class="kind">{text[lang].kind} · Mac App Store</p>
+            <p class="kind">{text[lang].kind} · {text[lang].storeUrl ? 'Mac App Store' : u.soon}</p>
             <p>{text[lang].summary}</p>
             <a class="more" href={localPath(lang, `/${slug}/`)}>{text[lang].more}</a>
           </div>
-          <Card />
+          <Card lang={lang} />
         </article>
       ))
     }
@@ -155,6 +155,14 @@ const isWide = (i: number) => i === 0 || (i === count - 1 && count % 2 === 0);
   .app.wide :global(.card-picture) {
     height: 100%;
     padding-top: 44px;
+  }
+  .app {
+    background: var(--night);
+    color: var(--night-ink);
+  }
+  .salary-run {
+    background: light-dark(#fbeec4, #37300f);
+    color: light-dark(#33290a, #fbf1cf);
   }
   .vmsctl {
     background: light-dark(#e4edfb, #17263f);

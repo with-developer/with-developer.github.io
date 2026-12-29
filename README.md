@@ -22,9 +22,11 @@ A push to `master` builds the site and puts it live (`.github/workflows/deploy.y
 
 1. Copy `src/apps/micmeter/` to `src/apps/<app>/` and change the text and pictures.
 2. Add a 1200×630 PNG per language to `public/assets/img/` for link previews.
-3. Add the app to the list in `src/apps/index.ts`.
+3. Add the app to the list in `src/apps/index.ts`, and its card color to `src/pages/[...lang]/index.astro` if it should not be dark.
 
 The home page, the footer, the three pages in both languages, the sitemap, the language links and the structured data follow from that.
+
+Leave out what an app does not have, and the pages leave it out too: `repo` and `build` when its source is not public, `storeUrl` until it is on the App Store (the pages then say that it is coming), `icon`, `iconUrl`, `ogImage` and `settings` until the pictures are ready.
 
 A tool that has a site of its own only needs an entry in `tools` in `src/home.ts`, and its colors and picture in `src/pages/[...lang]/index.astro`.
 

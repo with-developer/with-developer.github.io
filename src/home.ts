@@ -5,7 +5,7 @@ export const home = {
   en: {
     title: 'With Developer — Apps and tools, built when I need them',
     description:
-      'With Developer makes MicMeter, a microphone level meter for the Mac menu bar, and open-source tools: vmsctl for Linux security audits, the emberwave video codec and Dreamhack cards for GitHub READMEs.',
+      'With Developer makes Mac menu bar apps, MicMeter for your microphone level and Salary Run for today’s earnings, and open-source tools: vmsctl for Linux security audits, the emberwave video codec and Dreamhack cards for GitHub READMEs.',
     headline: 'I build what I need, when I need it',
     intro:
       'I’m an independent developer, making Mac apps and open-source tools under the name With Developer.',
@@ -14,7 +14,7 @@ export const home = {
   ko: {
     title: 'With Developer — 필요할 때 만드는 앱과 도구',
     description:
-      'With Developer는 맥 메뉴 막대에 마이크 음량을 보여 주는 MicMeter와 오픈 소스 도구를 만듭니다. 리눅스 서버 보안 점검 도구 vmsctl, 비디오 코덱 emberwave, GitHub README용 Dreamhack 카드가 있습니다.',
+      'With Developer는 맥 메뉴 막대 앱과 오픈 소스 도구를 만듭니다. 마이크 음량을 보여 주는 MicMeter, 오늘 번 돈을 보여 주는 Salary Run, 리눅스 서버 보안 점검 도구 vmsctl, 비디오 코덱 emberwave, GitHub README용 Dreamhack 카드가 있습니다.',
     headline: '필요한 게 생기면 직접 만듭니다',
     intro:
       'With Developer는 맥 앱과 오픈 소스 도구를 만드는 개인 개발자입니다.',
