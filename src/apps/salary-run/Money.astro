@@ -1,0 +1,21 @@
+---
+/** An amount that turns into dots while amounts are hidden, and grows while it has a name. */
+interface Props {
+  text: string;
+  /** "today" or "period": the figure that ticks (see pay.ts). */
+  name?: 'today' | 'period';
+}
+const { text, name } = Astro.props;
+---
+
+<span class="shown" data-amount={name}>{text}</span><span class="dots">•••••</span>
+
+<style>
+  .dots,
+  :global([data-hides]) .shown {
+    display: none;
+  }
+  :global([data-hides]) .dots {
+    display: inline;
+  }
+</style>
