@@ -1,0 +1,87 @@
+---
+/**
+ * MicMeter's item in the menu bar, drawn at any size (font-size sets the scale).
+ * "live": the gauge moves (see gauge.ts). "muted": the red icon. "idle": the plain icon.
+ */
+interface Props {
+  state?: 'live' | 'muted' | 'idle';
+  /** Also draw the red icon, hidden until an ancestor has data-muted. */
+  switchable?: boolean;
+}
+const { state = 'live', switchable = false } = Astro.props;
+---
+
+<span class="slot">
+  {state === 'live' && <span class="gauge" data-gauge><i /><b /></span>}
+  {
+    (state === 'muted' || switchable) && (
+      <svg class:list={['mic', 'red', { swap: switchable }]} viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 2a3.6 3.6 0 0 0-3.6 3.6v1L15.6 13.8V5.6A3.6 3.6 0 0 0 12 2ZM8.4 9.2v2.4a3.6 3.6 0 0 0 5.3 3.2Z" />
+        <path d="M5.5 10.5v1a6.5 6.5 0 0 0 9.6 5.7M18.5 10.5v1c0 1-.2 1.9-.6 2.7M12 18v3.5M8.5 21.5h7M4 3l16.5 16.5" />
+      </svg>
+    )
+  }
+  {
+    state === 'idle' && (
+      <svg class="mic" viewBox="0 0 24 24">
+        <rect x="8.4" y="2" width="7.2" height="13.2" rx="3.6" />
+        <path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5M8.5 21.5h7" />
+      </svg>
+    )
+  }
+</span>
+
+<script>
+  import './gauge';
+</script>
+
+<style>
+  .slot {
+    display: grid;
+    place-items: center;
+    width: 3.1em;
+  }
+  .slot > * {
+    grid-area: 1 / 1;
+  }
+  .gauge {
+    --level: 74%;
+    --hold: 84%;
+    position: relative;
+    width: 100%;
+    height: 0.78em;
+    overflow: hidden;
+    border-radius: 0.16em;
+    background: rgb(255 255 255 / 36%);
+  }
+  /* One strip with the three zones; clipping shows it up to the level, or only at the peak mark. */
+  .gauge > * {
+    position: absolute;
+    inset: 0;
+    background: var(--zones);
+  }
+  .gauge i {
+    clip-path: inset(0 calc(100% - var(--level)) 0 0);
+  }
+  .gauge b {
+    clip-path: inset(0 calc(96.5% - var(--hold)) 0 var(--hold));
+  }
+  .mic {
+    height: 1.45em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .red {
+    color: var(--red);
+  }
+  .swap,
+  :global([data-muted]) .gauge {
+    visibility: hidden;
+  }
+  :global([data-muted]) .swap {
+    visibility: visible;
+  }
+</style>

@@ -20,8 +20,8 @@ const { app, lang, page, ...rest } = Astro.props;
   {...rest}
   lang={lang}
   path={`/${app.slug}/${page}`}
-  ogImage={app.ogImage[lang]}
-  ogAlt={app.ogAlt[lang]}
+  ogImage={app.ogImage?.[lang]}
+  ogAlt={app.ogAlt?.[lang]}
 >
   <slot />
 </Base>

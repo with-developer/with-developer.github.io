@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../../site';
-import Bar from './Bar.astro';
+import MenuBar from '../../components/MenuBar.astro';
+import Gauge from './Gauge.astro';
 
 /** What the menu bar icon and the gauge colors mean. The limits are those the app draws. */
 interface Props {
@@ -51,7 +52,7 @@ const at = (db: number) => ((db + 60) / 60) * 100;
     {
       t.states.map(({ state, name, text }) => (
         <li>
-          <Bar state={state} clock={false} />
+          <MenuBar clock={false}><Gauge state={state} /></MenuBar>
           <h3>{name}</h3>
           <p>{text}</p>
         </li>
