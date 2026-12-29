@@ -26,7 +26,7 @@ const { clock, text, ...pay } = demo(lang);
 
 <div class="demo" data-pay={JSON.stringify(pay)} data-routine>
   <Mac clock={clock}>
-    <Item slot="item"><span class="amount"><Money name="today" text={text.today} /></span></Item>
+    <Item slot="item"><span class="amount"><Money name="period" text={text.period} /></span></Item>
     <div class="under">
       <Popover lang={lang} live />
       <p class="hint" role="status"><span class="on">{t.hint}</span><span class="off">{t.hidden}</span></p>
@@ -56,7 +56,7 @@ const { clock, text, ...pay } = demo(lang);
   }
   /* Centered under the cat and the amount, which are that far from the right edge, if there is room. */
   .under {
-    --tip: 13.4em;
+    --tip: 14em;
     width: var(--popover);
     margin: 0.75em clamp(12px, var(--tip) - var(--popover) / 2, max(12px, 100% - 12px - var(--popover))) 0 auto;
   }

@@ -1,16 +1,17 @@
 import type { Lang } from '../../site';
 
 /**
- * The working day in the pictures: a Friday, 2:24 PM, with work from 9 to 6 on weekdays and payday
- * on the 25th, two weeks away. The figures follow from that the way the app works them out.
+ * The working day in the pictures, the same as in the App Store ones: the 22nd of a month, 4:25 PM,
+ * with work from 9 to 6 on weekdays and payday on the 1st, as the app is set at first. The figures
+ * follow from that the way the app works them out.
  */
-const hoursToday = 5.4;
-const hoursBefore = 12 * 9;
-const hoursInPeriod = 22 * 9;
+const hoursToday = 7 + 25 / 60;
+const hoursBefore = 15 * 9;
+const hoursInPeriod = 23 * 9;
 
 const days = {
-  en: { locale: 'en-US', currency: 'USD', pay: 5200, clock: '2:24 PM' },
-  ko: { locale: 'ko-KR', currency: 'KRW', pay: 3000000, clock: '오후 2:24' },
+  en: { locale: 'en-US', currency: 'USD', pay: 5000, clock: '4:25 PM' },
+  ko: { locale: 'ko-KR', currency: 'KRW', pay: 3000000, clock: '오후 4:25' },
 } satisfies Record<Lang, object>;
 
 /** Money as the app writes it: the earnings are rounded down to what the currency shows. */
