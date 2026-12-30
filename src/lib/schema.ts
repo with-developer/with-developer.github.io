@@ -28,10 +28,12 @@ export const organization = () => ({
   },
 });
 
+/** Google takes the site's name in results from here: the domain is the fallback for a name it isn't sure of. */
 export const website = () => ({
   '@type': 'WebSite',
   '@id': `${SITE.url}/#website`,
   name: SITE.name,
+  alternateName: new URL(SITE.url).host,
   url: absolute('/'),
   inLanguage: ['en', 'ko'],
   publisher: ORG,
